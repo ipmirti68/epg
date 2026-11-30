@@ -2,6 +2,7 @@ import requests, gzip, xml.etree.ElementTree as ET, re
 from datetime import datetime, timedelta, timezone
 
 SOURCES = [
+    "http://epg.one/epg2.xml.gz"
     "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_TR3.xml.gz",
     "https://www.open-epg.com/files/turkey1.xml.gz",
