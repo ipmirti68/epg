@@ -1,115 +1,63 @@
 
 import requests
 import gzip
-import xml.etree.ElementTree as ET
 import re
+import io
 import os
+import copy
 import unicodedata
-from copy import deepcopy
+import xml.etree.ElementTree as ET
+
+from datetime import datetime, timedelta, timezone
 from collections import defaultdict
 
 # =====================================================
-# MIRTI68 - TÜM EPG KAYNAKLARINI BİRLEŞTİR
+# MIRTI68 EPG TOPLAMA - 2 DOSYA
 # =====================================================
 
-PLAYLIST_FILE = "mirti68.m3u"
-OUTPUT_FILE = "epg.xml"
+M3U_URL = "https://raw.githubusercontent.com/ipmirti68/-p/main/mirti68.m3u"
 
-# =====================================================
-# EPG KAYNAKLARI
-# =====================================================
+OUTPUT_1 = "epg.xml"
+OUTPUT_2 = "epg2.xml"
+
+GUN_SAYISI = 7
+MAKS_DOSYA_MB = 95
 
 SOURCES = [
-    # EPG.ONE
     "http://epg.one/epg2.xml.gz",
     "http://epg.one/epg.xml.gz",
     "http://epg.one/pp.xml.gz",
-
-    # EPGSHARE
     "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_TR3.xml.gz",
-
-    # OPEN EPG
     "https://www.open-epg.com/files/turkey1.xml.gz",
     "https://www.open-epg.com/files/turkey2.xml.gz",
     "https://www.open-epg.com/files/turkey3.xml.gz",
     "https://www.open-epg.com/files/turkey4.xml.gz",
-
-    # IPTV ORG - TÜRKİYE
-    "https://iptv-org.github.io/epg/guides/tr/tabii.com.tr.epg.xml.gz",
-    "https://iptv-org.github.io/epg/guides/tr/trt.com.tr.epg.xml.gz",
-    "https://iptv-org.github.io/epg/guides/tr/tvplus.com.tr.epg.xml.gz",
-    "https://iptv-org.github.io/epg/guides/tr/digiturk.com.tr.epg.xml.gz",
-    "https://iptv-org.github.io/epg/guides/tr/dsmart.com.tr.epg.xml.gz",
 ]
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0"
+    "User-Agent": "Mozilla/5.0 MIRTI68-EPG"
 }
 
 # =====================================================
-# EK RADYOLAR
+# İSİM NORMALLEŞTİRME
 # =====================================================
 
-EXTRA_RADIOS_RAW = [
-    "MC",
-    "RADYO 7 TÜRKÜ",
-    "TÜRKÜLERLE TÜRKİYE",
-    "RADYO TÜRKÜ",
-    "AKSARAY IN SESI 95.1",
-    "AKSARAY FM 99.5",
-    "AKSARAY RADYO 68 101.2",
-    "AKSARAY MAVİ RADYO 98.0",
-    "TRT TÜRKÜ",
-    "RADYO 7 MUHTEŞEM 4",
-    "RADYO 7 NOSTALJİ",
-    "RADYO ANKARA",
-    "RADYO 7",
-    "RADYO 7 ARABESK",
-    "KRAL POP"
-]
+def normalize(text):
+    text = text.upper().strip()
 
-# =====================================================
-# MANUEL EPG ID EŞLEŞTİRME
-#
-# Sol taraf: M3U dosyasındaki tvg-id
-# Sağ taraf: Kaynak XMLTV dosyasındaki gerçek kanal ID
-#
-# Örnek:
-# "2598": "trt1.tr"
-#
-# Gerçek kaynak ID'lerini rapordan öğrendikten sonra
-# buraya ekleyebilirsin.
-# =====================================================
-
-MANUAL_ID_MAP = {
-    # "2598": "kaynak_trt1_id",
-    # "2600": "kaynak_atv_id",
-}
-
-# =====================================================
-# TÜRKÇE KARAKTER VE KANAL ADI TEMİZLEME
-# =====================================================
-
-def normalize_name(text):
-
-    if not text:
-        return ""
-
-    text = text.strip().upper()
-
-    replacements = {
+    ceviri = {
+        "İ": "I",
+        "İ": "I",
+        "Ş": "S",
         "Ğ": "G",
         "Ü": "U",
-        "Ş": "S",
-        "İ": "I",
         "Ö": "O",
         "Ç": "C",
-        "Â": "A"
     }
 
-    for old, new in replacements.items():
-        text = text.replace(old, new)
+    for eski, yeni in ceviri.items():
+        text = text.replace(eski, yeni)
 
     text = unicodedata.normalize("NFKD", text)
     text = "".join(
@@ -117,474 +65,424 @@ def normalize_name(text):
         if not unicodedata.combining(c)
     )
 
-    # HD / FHD / UHD gibi ekleri temizle
-    text = re.sub(
-        r"\b(FHD|UHD|HD|SD|4K|1080P|720P)\b",
-        " ",
-        text
+    text = re.sub(r"[^A-Z0-9 ]", " ", text)
+
+    # Kalite ve yayın eki temizliği
+    temizlenecek = {
+        "HD", "FHD", "UHD", "4K",
+        "SD", "HEVC", "H265"
+    }
+
+    kelimeler = [
+        x for x in text.split()
+        if x not in temizlenecek
+    ]
+
+    return " ".join(kelimeler)
+
+
+# =====================================================
+# M3U LİSTESİNİ GITHUB'DAN İNDİR
+# =====================================================
+
+def m3u_kanallarini_al():
+
+    print("\n[M3U] Liste indiriliyor...")
+
+    r = requests.get(
+        M3U_URL,
+        headers=HEADERS,
+        timeout=60
     )
 
-    text = re.sub(r"[^A-Z0-9]", "", text)
+    r.raise_for_status()
 
-    return text
+    satirlar = r.text.splitlines()
 
+    kanallar = {}
+    bulunan = 0
 
-def clean_id(cid):
+    for satir in satirlar:
 
-    if not cid:
-        return None
+        if not satir.startswith("#EXTINF"):
+            continue
 
-    return cid.strip()
+        ad = satir.split(",", 1)
+
+        if len(ad) < 2:
+            continue
+
+        kanal_adi = ad[1].strip()
+
+        tvg = re.search(
+            r'tvg-id="([^"]*)"',
+            satir,
+            re.IGNORECASE
+        )
+
+        if tvg and tvg.group(1).strip():
+            kanal_id = tvg.group(1).strip()
+        else:
+            kanal_id = normalize(kanal_adi)
+
+        anahtar = normalize(kanal_adi)
+
+        if not anahtar or not kanal_id:
+            continue
+
+        # Aynı isimli kanal tekrar eklenmesin
+        if anahtar not in kanallar:
+            kanallar[anahtar] = {
+                "id": kanal_id,
+                "name": kanal_adi
+            }
+            bulunan += 1
+
+    print("[M3U] Kanal sayısı:", bulunan)
+
+    if not kanallar:
+        raise Exception("M3U listesinden kanal okunamadı!")
+
+    return kanallar
 
 
 # =====================================================
-# XML GZIP KONTROLÜ
+# XML TARİH KONTROLÜ
 # =====================================================
 
-def decode_xml(data):
-
-    # Sunucu gzip sıkıştırmasını otomatik açmış olabilir.
-    if data[:2] == b"\x1f\x8b":
-        data = gzip.decompress(data)
-
-    return data
-
-
-# =====================================================
-# VERİLER
-# =====================================================
-
-tv_channels = {}
-tv_programmes = defaultdict(list)
-
-channel_names = defaultdict(set)
-
-seen_programmes = set()
-
-total_sources = 0
-failed_sources = 0
-
-
-# =====================================================
-# XMLTV KAYNAKLARINI İNDİR VE BİRLEŞTİR
-# =====================================================
-
-session = requests.Session()
-session.headers.update(HEADERS)
-
-print("\n====================================")
-print("MIRTI68 EPG TOPLAMA BASLADI")
-print("====================================\n")
-
-for url in SOURCES:
-
-    print("[INDIR]", url)
+def tarih_al(deger):
 
     try:
-
-        response = session.get(
-            url,
-            timeout=120
+        return datetime.strptime(
+            deger[:14],
+            "%Y%m%d%H%M%S"
         )
+    except Exception:
+        return None
 
-        response.raise_for_status()
 
-        data = decode_xml(response.content)
+# =====================================================
+# XML KAYNAĞINI İNDİR VE AÇ
+# =====================================================
 
-        root = ET.fromstring(data)
+def kaynak_indir(url):
 
-        channels_found = 0
-        programmes_found = 0
+    r = requests.get(
+        url,
+        headers=HEADERS,
+        timeout=180
+    )
 
-        # ---------------------------------
-        # KANALLAR
-        # ---------------------------------
+    r.raise_for_status()
 
-        for ch in root.findall("channel"):
+    veri = r.content
 
-            cid = clean_id(ch.get("id"))
+    # Dosya gzip ise aç
+    if veri[:2] == b"\x1f\x8b":
+        veri = gzip.decompress(veri)
 
-            if not cid:
-                continue
+    return veri
 
-            low = cid.lower()
 
-            if low not in tv_channels:
+# =====================================================
+# KAYNAK XMLTV VERİLERİNİ TARA
+# =====================================================
 
-                tv_channels[low] = deepcopy(ch)
+def kaynak_isle(url, hedefler, programlar, kanal_sayaci):
 
-                tv_channels[low].set("id", cid)
+    print("\n[INDIR]", url)
 
-            for dn in ch.findall("display-name"):
+    veri = kaynak_indir(url)
 
-                if dn.text:
+    kaynak_kanallar = {}
+    eslesen = 0
+    program_sayisi = 0
 
-                    channel_names[low].add(
-                        dn.text.strip()
+    hedef_index = defaultdict(list)
+
+    for isim, bilgi in hedefler.items():
+        hedef_index[isim].append(bilgi)
+
+    # XMLTV kanal ID -> M3U kanal ID
+    kaynak_id_esleme = {}
+
+    simdi = datetime.now(timezone.utc).replace(tzinfo=None)
+    bitis = simdi + timedelta(days=GUN_SAYISI)
+
+    stream = io.BytesIO(veri)
+
+    for event, elem in ET.iterparse(
+        stream,
+        events=("end",)
+    ):
+
+        if elem.tag == "channel":
+
+            kaynak_id = elem.attrib.get("id", "")
+
+            isimler = []
+
+            for d in elem.findall("display-name"):
+                if d.text:
+                    isimler.append(normalize(d.text))
+
+            bulunanlar = set()
+
+            for isim in isimler:
+
+                if isim in hedef_index:
+                    for bilgi in hedef_index[isim]:
+                        bulunanlar.add(bilgi["id"])
+
+            # Birden fazla hedefe denk gelirse yanlış eşleşme yapma
+            if len(bulunanlar) == 1:
+
+                hedef_id = next(iter(bulunanlar))
+
+                kaynak_id_esleme[kaynak_id] = hedef_id
+                eslesen += 1
+
+                if hedef_id not in kaynak_kanallar:
+                    kaynak_kanallar[hedef_id] = True
+
+            elem.clear()
+
+        elif elem.tag == "programme":
+
+            kaynak_id = elem.attrib.get("channel", "")
+
+            hedef_id = kaynak_id_esleme.get(kaynak_id)
+
+            if hedef_id:
+
+                baslangic = tarih_al(
+                    elem.attrib.get("start", "")
+                )
+
+                bitis_tarihi = tarih_al(
+                    elem.attrib.get("stop", "")
+                )
+
+                if (
+                    baslangic
+                    and bitis_tarihi
+                    and baslangic <= bitis
+                    and bitis_tarihi >= simdi
+                ):
+
+                    yeni = copy.deepcopy(elem)
+
+                    # XMLTV kanal ID'sini M3U tvg-id ile eşleştir
+                    yeni.attrib["channel"] = hedef_id
+
+                    baslik = yeni.findtext("title", default="")
+
+                    anahtar = (
+                        hedef_id,
+                        yeni.attrib.get("start", ""),
+                        yeni.attrib.get("stop", ""),
+                        normalize(baslik)
                     )
 
-        # ---------------------------------
-        # PROGRAMLAR
-        # ---------------------------------
+                    if anahtar not in programlar:
+                        programlar[anahtar] = yeni
+                        program_sayisi += 1
 
-        for pr in root.findall("programme"):
+            elem.clear()
 
-            cid = clean_id(pr.get("channel"))
+    kanal_sayaci.update(kaynak_kanallar)
 
-            if not cid:
-                continue
+    print("[OK] Eşleşen kanal:", eslesen)
+    print("[OK] Eklenen program:", program_sayisi)
 
-            low = cid.lower()
+    del veri
 
-            if low not in tv_channels:
-                continue
 
-            start = pr.get("start", "")
-            stop = pr.get("stop", "")
+# =====================================================
+# İKİ DOSYAYA DENGELİ BÖL
+# =====================================================
 
-            if not start or not stop:
-                continue
+def dosyalari_olustur(hedefler, programlar):
 
-            key = (low, start)
+    print("\n[HAZIRLIK] Programlar kanallara ayrılıyor...")
 
-            if key in seen_programmes:
-                continue
+    kanal_programlari = defaultdict(list)
 
-            new_pr = deepcopy(pr)
+    for (kanal_id, baslangic, bitis, baslik), program in programlar.items():
+        kanal_programlari[kanal_id].append(program)
 
-            # XMLTV kanal ID'sini koru
-            new_pr.set(
-                "channel",
-                tv_channels[low].get("id")
+    # Sadece programı bulunan kanallar
+    kanal_boyutlari = []
+
+    for kanal_id, liste in kanal_programlari.items():
+
+        boyut = sum(
+            len(ET.tostring(p, encoding="utf-8"))
+            for p in liste
+        )
+
+        kanal_boyutlari.append(
+            (kanal_id, boyut)
+        )
+
+    # Büyük kanalları önce dağıtarak dosyaları dengeli tut
+    kanal_boyutlari.sort(
+        key=lambda x: x[1],
+        reverse=True
+    )
+
+    gruplar = [[], []]
+    boyutlar = [0, 0]
+
+    for kanal_id, boyut in kanal_boyutlari:
+
+        secim = 0 if boyutlar[0] <= boyutlar[1] else 1
+
+        gruplar[secim].append(kanal_id)
+        boyutlar[secim] += boyut
+
+    # XML dosyalarını yaz
+    dosyalar = [
+        (OUTPUT_1, gruplar[0]),
+        (OUTPUT_2, gruplar[1])
+    ]
+
+    for dosya_adi, kanal_listesi in dosyalar:
+
+        kok = ET.Element(
+            "tv",
+            {
+                "generator-info-name": "MIRTI68 EPG"
+            }
+        )
+
+        for kanal_id in kanal_listesi:
+
+            bilgi = next(
+                (
+                    v for v in hedefler.values()
+                    if v["id"] == kanal_id
+                ),
+                None
             )
 
-            tv_programmes[low].append(new_pr)
+            if bilgi is None:
+                continue
 
-            seen_programmes.add(key)
+            kanal = ET.SubElement(
+                kok,
+                "channel",
+                {"id": kanal_id}
+            )
 
-            programmes_found += 1
+            ET.SubElement(
+                kanal,
+                "display-name"
+            ).text = bilgi["name"]
 
-        channels_found = len(root.findall("channel"))
+        for kanal_id in kanal_listesi:
 
-        total_sources += 1
+            liste = kanal_programlari.get(
+                kanal_id,
+                []
+            )
+
+            liste.sort(
+                key=lambda p: p.attrib.get("start", "")
+            )
+
+            for program in liste:
+                kok.append(program)
+
+        agac = ET.ElementTree(kok)
+
+        ET.indent(
+            agac,
+            space="  "
+        )
+
+        agac.write(
+            dosya_adi,
+            encoding="utf-8",
+            xml_declaration=True
+        )
+
+        mb = os.path.getsize(dosya_adi) / (1024 * 1024)
 
         print(
-            f"[OK] Kanal: {channels_found} | "
-            f"Program: {programmes_found}"
+            "\n[DOSYA]",
+            dosya_adi,
+            "| Kanal:",
+            len(kanal_listesi),
+            "| Boyut: %.2f MB" % mb
         )
 
-    except Exception as ex:
-
-        failed_sources += 1
-
-        print("[HATA]", url)
-        print("[SEBEP]", str(ex))
-
-
-# =====================================================
-# KANAL ADLARINDAN EŞLEŞTİRME TABLOSU
-# =====================================================
-
-name_to_source = {}
-
-for low, names in channel_names.items():
-
-    for name in names:
-
-        normalized = normalize_name(name)
-
-        if normalized and normalized not in name_to_source:
-
-            name_to_source[normalized] = low
-
-
-# =====================================================
-# M3U LİSTESİNİ OKU
-# =====================================================
-
-playlist_channels = {}
-
-if os.path.exists(PLAYLIST_FILE):
-
-    print("\n[M3U] Liste okunuyor:", PLAYLIST_FILE)
-
-    with open(
-        PLAYLIST_FILE,
-        "r",
-        encoding="utf-8-sig",
-        errors="replace"
-    ) as f:
-
-        for line in f:
-
-            line = line.strip()
-
-            if not line.startswith("#EXTINF"):
-                continue
-
-            match = re.search(
-                r'tvg-id="([^"]*)"',
-                line,
-                re.IGNORECASE
-            )
-
-            id_match = re.search(
-                r'tvg-name="([^"]*)"',
-                line,
-                re.IGNORECASE
-            )
-
-            cid = match.group(1).strip() if match else ""
-
-            name_match = re.search(
-                r',\s*(.*)$',
-                line
-            )
-
-            title = (
-                name_match.group(1).strip()
-                if name_match
-                else ""
-            )
-
-            tvg_name = (
-                id_match.group(1).strip()
-                if id_match
-                else ""
-            )
-
-            if not cid:
-                continue
-
-            display_name = tvg_name or title or cid
-
-            playlist_channels[cid] = display_name
-
-    print(
-        "[M3U] Bulunan kanal:",
-        len(playlist_channels)
-    )
-
-else:
-
-    print(
-        "[UYARI] M3U dosyası bulunamadı:",
-        PLAYLIST_FILE
-    )
-
-
-# =====================================================
-# M3U ID'LERİNİ KAYNAK EPG İLE EŞLEŞTİR
-# =====================================================
-
-matched_count = 0
-unmatched_channels = []
-
-for playlist_id, playlist_name in playlist_channels.items():
-
-    target_low = playlist_id.lower()
-
-    # Zaten kaynakta aynı ID varsa
-    if target_low in tv_channels:
-
-        if tv_programmes.get(target_low):
-
-            matched_count += 1
-
-        continue
-
-    source_id = None
-
-    # 1. MANUEL EŞLEŞTİRME
-    for target, source in MANUAL_ID_MAP.items():
-
-        if target.lower() == target_low:
-
-            source_id = source.lower()
-
-            break
-
-    # 2. İSİMDEN EŞLEŞTİRME
-    if not source_id:
-
-        normalized = normalize_name(playlist_name)
-
-        source_id = name_to_source.get(normalized)
-
-    # Yeni kanal kaydı oluştur
-    new_channel = ET.Element(
-        "channel",
-        {"id": playlist_id}
-    )
-
-    ET.SubElement(
-        new_channel,
-        "display-name"
-    ).text = playlist_name
-
-    # Kaynak kanal bulunduysa logo bilgisini de kopyala
-    if source_id and source_id in tv_channels:
-
-        source_channel = tv_channels[source_id]
-
-        for icon in source_channel.findall("icon"):
-
-            new_channel.append(deepcopy(icon))
-
-    tv_channels[target_low] = new_channel
-
-    channel_names[target_low].add(playlist_name)
-
-    # Eşleşen gerçek programları aktar
-    if source_id and source_id in tv_programmes:
-
-        source_programmes = tv_programmes[source_id]
-
-        for pr in source_programmes:
-
-            new_pr = deepcopy(pr)
-
-            new_pr.set(
-                "channel",
-                playlist_id
-            )
-
-            key = (
-                target_low,
-                new_pr.get("start")
-            )
-
-            if key not in seen_programmes:
-
-                tv_programmes[target_low].append(new_pr)
-
-                seen_programmes.add(key)
-
-        if source_programmes:
-
-            matched_count += 1
-
+        if mb >= MAKS_DOSYA_MB:
             print(
-                f"[ESLESTI] {playlist_name} "
-                f"<- {source_id}"
+                "[UYARI] Dosya 95 MB sınırına ulaştı. "
+                "Gün sayısını azaltmak gerekebilir."
             )
 
-        else:
-
-            unmatched_channels.append(playlist_name)
-
-    else:
-
-        unmatched_channels.append(playlist_name)
-
 
 # =====================================================
-# EK RADYOLARI KANAL OLARAK EKLE
+# ANA PROGRAM
 # =====================================================
 
-for raw in EXTRA_RADIOS_RAW:
+def main():
 
-    cid = raw.strip()
+    print("====================================")
+    print("MIRTI68 EPG TOPLAMA BASLADI")
+    print("====================================")
 
-    if not cid:
-        continue
+    hedefler = m3u_kanallarini_al()
 
-    low = cid.lower()
+    programlar = {}
+    kanal_sayaci = {}
 
-    if low not in tv_channels:
+    basarili = 0
+    hatali = 0
 
-        ch = ET.Element(
-            "channel",
-            {"id": cid}
-        )
+    for url in SOURCES:
 
-        ET.SubElement(
-            ch,
-            "display-name"
-        ).text = cid
+        try:
+            kaynak_isle(
+                url,
+                hedefler,
+                programlar,
+                kanal_sayaci
+            )
 
-        tv_channels[low] = ch
+            basarili += 1
 
+        except Exception as hata:
 
-# =====================================================
-# SON XML DOSYASINI OLUŞTUR
-# =====================================================
+            hatali += 1
 
-final_tv = ET.Element(
-    "tv",
-    {
-        "source-info-name": "MIRTI68 EPG",
-        "generator-info-name": "MIRTI68 EPG MERGER"
-    }
-)
+            print("[HATA]", url)
+            print("[HATA DETAY]", str(hata))
 
-# Kanalları ekle
-for low in sorted(tv_channels):
+    print("\n====================================")
+    print("KAYNAK TARAMASI TAMAMLANDI")
+    print("====================================")
 
-    final_tv.append(
-        deepcopy(tv_channels[low])
+    print("Başarılı kaynak:", basarili)
+    print("Hatalı kaynak:", hatali)
+    print("M3U kanal:", len(hedefler))
+    print("EPG eşleşen kanal:", len(kanal_sayaci))
+    print("Toplam program:", len(programlar))
+
+    dosyalari_olustur(
+        hedefler,
+        programlar
     )
 
-# Programları ekle
-total_programmes = 0
+    print("\n====================================")
+    print("MIRTI68 EPG TAMAMLANDI")
+    print("====================================")
 
-for low in sorted(tv_programmes):
-
-    for pr in tv_programmes[low]:
-
-        final_tv.append(
-            deepcopy(pr)
-        )
-
-        total_programmes += 1
+    print("DOSYA 1:", OUTPUT_1)
+    print("DOSYA 2:", OUTPUT_2)
 
 
-# =====================================================
-# XML DOSYASINI KAYDET
-# =====================================================
-
-ET.indent(
-    final_tv,
-    space="  "
-)
-
-ET.ElementTree(final_tv).write(
-    OUTPUT_FILE,
-    encoding="utf-8",
-    xml_declaration=True
-)
-
-
-# =====================================================
-# RAPOR
-# =====================================================
-
-print("\n====================================")
-print("MIRTI68 EPG TAMAMLANDI")
-print("====================================")
-
-print("Başarılı kaynak:", total_sources)
-print("Hatalı kaynak:", failed_sources)
-
-print("Toplam kanal:", len(tv_channels))
-
-print("Toplam program:", total_programmes)
-
-print("M3U kanal:", len(playlist_channels))
-
-print("EPG eşleşen kanal:", matched_count)
-
-print(
-    "EPG bulunamayan kanal:",
-    len(unmatched_channels)
-)
-
-print("\nEPG BULUNAMAYAN KANALLAR:")
-
-for name in unmatched_channels:
-
-    print(" -", name)
-
-print("\nDOSYA:", OUTPUT_FILE)
-
-print("====================================")
+if __name__ == "__main__":
+    main()
