@@ -219,9 +219,6 @@
   <channel id="3819">
     <display-name>TV4 HD ⭕</display-name>
   </channel>
-  <channel id="TV 5">
-    <display-name>TV 5 ⭕</display-name>
-  </channel>
   <channel id="SÖZCÜ TV">
     <display-name>SZC</display-name>
   </channel>
@@ -623,23 +620,6 @@
     <rating system="TR">
       <value>0+</value>
     </rating>
-  </programme>
-  <programme start="20261130170000 +0000" stop="20261130212000 +0000" channel="ATV">
-    <title lang="tr">Altı Üstü İstanbul</title>
-    <desc lang="tr">Hasan, Emir'in gelmesiyle hayal ile gerçek arasında sıkışıp kalır. Kardeşi uğruna geleceğini bile yakmaya hazır olan Emir, oradan bir an önce çıkmanın planını yapmıştır. Ancak işler hiç de düşündüğü gibi gitmez. Karanlıkla ve zihnindekilerle baş edemeyen Hasan'ı sakinleştirmek Uzay'a düşer. Abdo'nun üçü için başka hesapları vardır. Dışarıda herkes seferber olmuşken yaşananları yeni öğrenen Rami, çocuklar için vaktin daraldığını fark eder. Sevdikleri için mücadele etmekten vazgeçmeyen kızlar cephesinde ise Melek'in hamleleri hem Galip'in hem de Sezen'in hesaplarını değiştirecektir. Duru, Alina ve Naz'ın da pes etmeye niyeti yoktur. Nihal ve İbo, Emir'in aldığı karar yüzünden aşklarıyla sınanır. Fahriye ve Gülten arasındaki rekabet giderek kızışır.</desc>
-    <credits>
-      <director>Müge Uğurlar</director>
-      <actor>Feyyaz Duman</actor>
-      <actor>Nehir Erdoğan</actor>
-      <actor>İlker Aksum</actor>
-      <actor>Rahimcan Kapkap</actor>
-      <actor>Elçin Zehra İrem</actor>
-      <actor>Kaan Çakır</actor>
-    </credits>
-    <category lang="tr">Dizi</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/33/220421840628e8800bd0.jpg" />
-    <country lang="tr">TR</country>
-    <episode-num system="onscreen">S1 E23</episode-num>
   </programme>
   <programme start="20261130200000 +0300" stop="20261201002000 +0300" channel="ATV">
     <title lang="tr">Altı Üstü Istanbul</title>
@@ -1116,15 +1096,6 @@
   </programme>
   <programme start="20261130200000 +0300" stop="20261130234500 +0300" channel="SHOW TV">
     <title lang="tr">Güldür Güldür Show</title>
-  </programme>
-  <programme start="20261130204500 +0000" stop="20261130213000 +0000" channel="SHOW TV">
-    <title lang="tr">Gece Hattı</title>
-    <desc lang="tr">Türkiye'nin ve dünyanın nabzı, hız kesmeden Show TV'de atmaya devam ediyor. Sokaklardan manşetlere, gecenin içinden geçen her sıcak gelişme, günden kalan tüm detaylar ve çarpıcı başlıklar Gece Hattı'nda buluşuyor.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261129/45/150017333324e8800bd0.jpg" />
-    <rating>
-      <value>VH</value>
-    </rating>
   </programme>
   <programme start="20261130213000 +0000" stop="20261201001500 +0000" channel="SHOW TV">
     <title lang="tr">Sevdan Bir Ateş</title>
@@ -1729,24 +1700,6 @@
       <value>VH</value>
     </rating>
   </programme>
-  <programme start="20261130170000 +0000" stop="20261130211500 +0000" channel="KANAL D">
-    <title lang="tr">Uzak Şehir</title>
-    <desc lang="tr">İpek'in Sadakat'in kilitli çekmecesinden çıkardığı DNA raporu Cihan'ın eline geçmiştir. Salonda herkes nefesini tutmuş, Sadakat'in ağzından çıkacak tek kelimeyi beklemektedir. Sabotaj gecesinin ardından Yonca Hastanesi uçurumun kenarındadır. Cihan hastanesini kurtaracak eli seçerken bedelini hesaplayabilecek midir? Çünkü bu topraklarda kimse kimseye karşılıksız el uzatmaz. Alya bir yanda küvezlerdeki minicik canlar için, öbür yanda karnında taşıdığı sır için savaşmaktadır. Sadakat, kırk yıldır sakladığını korumak için bir daha dokunmamaya yemin ettiği bir şeye yeniden el atar.</desc>
-    <credits>
-      <director>Ahmet Katıksız</director>
-      <actor>Ozan Akbaba</actor>
-      <actor>Sinem Ünsal</actor>
-      <actor>Gonca Cilasun</actor>
-      <actor>Müfit Kayacan</actor>
-      <actor>Alper Çankaya</actor>
-      <actor>Ferit Kaya</actor>
-      <actor>Atakan Özkaya</actor>
-    </credits>
-    <category lang="tr">Dizi</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/56/220423672848e8805bd2.jpg" />
-    <country lang="tr">TR</country>
-    <episode-num system="onscreen">S3 E75</episode-num>
-  </programme>
   <programme start="20261130200000 +0300" stop="20261201001500 +0300" channel="KANAL D">
     <title lang="tr">Uzak Şehir</title>
   </programme>
@@ -2253,18 +2206,6 @@
     <desc lang="tr">Aslı Hünel'in sunumuyla ekrana gelen Gelinim Mutfakta, yine çok kazandırmaya devam ediyor. Gelinler her gün 1 çeyrek altın kazanırken, haftanın en başarılı gelini ise 10 altın bileziğin sahibi oluyor.</desc>
     <category lang="tr">Yarışma</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/77/220423674928e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130213000 +0000" channel="STAR TV">
-    <title lang="tr">Hazine</title>
-    <desc lang="tr">Devlet memuru olan Mesut, annesinin ölüm haberini alır ve cenazesine katılmak için yıllar önce ayrıldığı, doğup büyüdüğü kasabaya geri döner. Annesine karşı son görevini yerine getirmek için kasabaya gelen Mesut'un aklındaki tek şey, bir an önce İstanbul'a dönüp yarım kalan gönül meselesini tamamlamaktır. Ancak işler Mesut'un planladığı gibi gitmez ve düşündüğünden daha fazla köyde kalmak zorunda kalır. Bu sırada kardeşi Musa yüzünden bir define kazısına katılan Mesut, kendisini türlü maceraların içinde bulur.</desc>
-    <credits>
-      <director>Canbert Yerguz</director>
-      <actor>Çağlar Çorumlu</actor>
-      <actor>Boran Kuzum</actor>
-      <actor>Şükran Ovalı</actor>
-    </credits>
-    <category lang="tr">Film</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261129/3/220424894381e8800bd0.jpg" />
   </programme>
   <programme start="20261130200000 +0300" stop="20261130230000 +0300" channel="STAR TV">
     <title lang="tr">Tuzlu Kahve</title>
@@ -2886,24 +2827,6 @@
   </programme>
   <programme start="20261130190000 +0300" stop="20261130221500 +0300" channel="KANAL 7">
     <title lang="tr">Gelin</title>
-  </programme>
-  <programme start="20261130191500 +0000" stop="20261130212000 +0000" channel="KANAL 7">
-    <title lang="tr">Diriliş Ertuğrul</title>
-    <desc lang="tr">Ertuğrul Gazi ve Kayı obasının zorlu savaşları, Haçlı ve Moğol tehditleri, oba içi dayanışma, aşk ve sadakat hikayeleri detaylıca işleniyor. Metin Günay, Akif Özkan, Hakan Arslan'ın yönetmenliğinde Engin Altan Düzyatan'ın unutulmaz performansı eşliğinde bu dizi hem tarihi gerçekleri yansıtıyor hem de epik sahnelerle dolu.</desc>
-    <credits>
-      <actor>Engin Altan Düzyatan</actor>
-      <actor>Hülya Darcan</actor>
-      <actor>Cengiz Coskun</actor>
-      <actor>Nurettin Sönmez</actor>
-      <actor>Celal Al</actor>
-      <actor>Hakan Serim</actor>
-      <actor>Edip Zeydan</actor>
-      <actor>Ayberk Pekcan</actor>
-      <actor>Esra Bilgic</actor>
-      <actor>Ozman Sirgood</actor>
-    </credits>
-    <category lang="tr">Dizi</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/68/180543885544e87f1bca.jpg" />
   </programme>
   <programme start="20261130212000 +0000" stop="20261130222000 +0000" channel="KANAL 7">
     <title lang="tr">Esaret</title>
@@ -3552,13 +3475,6 @@
     <category lang="tr">Dizi</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/78/180543893796e87f1bca.jpg" />
   </programme>
-  <programme start="20261130170000 +0000" stop="20261130211500 +0000" channel="TV8">
-    <title lang="tr">MasterChef Türkiye</title>
-    <desc lang="tr">Kıran kırana bir mücadelenin yaşandığı MasterChef Türkiye'de şef adayları şampiyonluk kupasını kazanmak için tezgah başına geçiyor. Uzun maratonun sonunda yalnızca bir kişi Türkiye'nin yeni MasterChef'i olma gururunu yaşayacak ve büyük ödülün de sahibi olacak.</desc>
-    <category lang="tr">Yarışma</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/29/220421608797e87ecbc8.jpg" />
-    <episode-num system="onscreen">S8 E165</episode-num>
-  </programme>
   <programme start="20261130200000 +0300" stop="20261201001500 +0300" channel="TV8">
     <title lang="tr">MasterChef Türkiye</title>
   </programme>
@@ -3978,12 +3894,6 @@
     <desc lang="tr">Zuhal Topal'ın sunduğu yemek yarışmasında, birbirinden renkli ve iddialı kişiler mutfaktaki hünerlerini sergiliyor.</desc>
     <category lang="tr">Yarışma</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261129/45/220426523039e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130203000 +0000" stop="20261130220000 +0000" channel="2668">
-    <title lang="tr">Derin Futbol</title>
-    <desc lang="tr">Türk futbolunun perde arkasındaki gelişmeleri, transfer haberlerini, hakem kararlarını ve derbi analizlerini izleyiciye aktarıyor. Usta yorumcuların samimi ve zaman zaman hararetli tartışmalarıyla futbol gündemi ekrana taşınıyor.</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/29/000520953387e87f6bcc.jpg" />
   </programme>
   <programme start="20261130204500 +0300" stop="20261130233000 +0300" channel="2668">
     <title lang="tr">Sıkıysa Yakala</title>
@@ -4793,24 +4703,6 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130194500 +0000" stop="20261130220000 +0000" channel="A2">
-    <title lang="tr">Adanalı</title>
-    <desc lang="tr">İstanbul’da kapkaç, soygun, kaçakçılık ve dolandırıcılık gibi adi suçlar günlük hayatın bir parçası olmuştur. İstanbul’u kurtarmak için İzmir'de sürgünde bulunan Komiser Adanalı'yı geri çağırmaktan başka çare kalmaz. Maraz Ali ise İstanbul’un en büyük suç çetesinin lideridir. Dışarıdan bakıldığında, bir araba yıkama yerinin mütevazi sahibidir. Ama gerçekte, şehirde dönen her türlü hırsızlık, kapkaç ve soygun olaylarının büyük bölümününde onun parmağı vardır. Bugüne kadar hiç kimse Maraz Ali’yi içeri tıkabilecek bir ipucu yakalayamamıştır. Bakalım, Adanalı bu konuda ne kadar başarılı olabilecek?</desc>
-    <credits>
-      <director>Tayfun Güneyer</director>
-      <director>Bora Onur</director>
-      <director>Adnan Güler</director>
-      <director>Kartal Çidamlı</director>
-      <actor>Oktay Kaynarca</actor>
-      <actor>Mehmet Akif Alakurt</actor>
-      <actor>Selin Demiratar</actor>
-      <actor>Nurhan Özenen</actor>
-      <actor>Serenay Sarıkaya</actor>
-    </credits>
-    <category lang="tr">Dizi</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/10/220424998008e87ecbc8.jpg" />
-    <country lang="tr">TR</country>
-  </programme>
   <programme start="20261130194500 +0300" stop="20261130224500 +0300" channel="A2">
     <title lang="tr">Bir Zamanlar Çukurova</title>
   </programme>
@@ -5482,9 +5374,6 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130193000 +0300" stop="20261130211500 +0300" channel="2607">
-    <title lang="tr">Kelime Oyunu</title>
-  </programme>
   <programme start="20261130204500 +0000" stop="20261130223000 +0000" channel="2607">
     <title lang="tr">Kanıt</title>
     <desc lang="tr">Dizi, konsept danışmanlığını ve sunuculuğunu Kriminalist Prof. Dr. Sevil Atasoy'un yaptığı, yaşanmış gerçek suç hikâyelerinden esinlenilerek hazırlanmış. Dizide, zekice yapıldığına inanılan cinayetlerin, hırsızlıkların, adam kaçırmaların yani birçok suç olayının nasıl çözüldüğü ve hangi noktada kimlerin ne kadar etkisi olduğu ekrana getiriliyor.</desc>
@@ -6080,26 +5969,6 @@
     </credits>
     <category lang="tr">Dizi</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/13/220419346543e87ecbc8.jpg" />
-    <country lang="tr">TR</country>
-  </programme>
-  <programme start="20261130190000 +0300" stop="20261130210000 +0300" channel="360.tr">
-    <title lang="tr">Ben Bilirim</title>
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130214500 +0000" channel="360.tr">
-    <title lang="tr">Saadet Güneşi</title>
-    <desc lang="tr">Terzilik ve mankenlik okulunda yatılı okuyan ve haylaz bir öğrenci olan Semra herkesi çileden çıkaran yaramazlıklarıyla ünlüdür. Okulun doktoru olan Faruk bey çok yakışıklıdır ve okulun bütün kızları ona aşıktır. Semra, Faruk'un dikkatini çekmek isterken hastalanır. Fakat bir yandan da utanmaktadır. Ancak Faruk da Semra'ya ilgi duymaya başlamıştır.</desc>
-    <credits>
-      <director>Nejat Saydam</director>
-      <actor>Hülya Koçyiğit</actor>
-      <actor>Murat Soydan</actor>
-      <actor>Avni Dilligil</actor>
-      <actor>Gülistan Güzey</actor>
-      <actor>Yalçın Gülhan</actor>
-      <actor>Müşerref Çapın Fosforoğlu</actor>
-      <actor>Birtane Güngör</actor>
-    </credits>
-    <category lang="tr">Film</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/75/220428508900e8805bd2.jpg" />
     <country lang="tr">TR</country>
   </programme>
   <programme start="20261130210000 +0300" stop="20261130230000 +0300" channel="360.tr">
@@ -7178,23 +7047,6 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130183500 +0000" stop="20261130210000 +0000" channel="3968">
-    <title lang="tr">Matrix: Devrim</title>
-    <desc lang="tr">Neo, Morpheus ve Trinity son gerçek dünya şehri Zion'u insan ırkını esir alan makinaların gazabından korumak için savaşır.</desc>
-    <credits>
-      <director>Lana Wachowski</director>
-      <director>Lilly Wachowski</director>
-      <actor>Keanu Reeves</actor>
-      <actor>Laurence Fishburne</actor>
-      <actor>Carrie-Anne Moss</actor>
-    </credits>
-    <category lang="tr">Film</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/58/220425868293e8800bd0.jpg" />
-    <country lang="tr">US</country>
-  </programme>
-  <programme start="20261130193000 +0300" stop="20261130213500 +0300" channel="3968">
-    <title lang="tr">Maymunlar Cehennemi: Başlangıç</title>
-  </programme>
   <programme start="20261130210000 +0000" stop="20261130230000 +0000" channel="3968">
     <title lang="tr">Maymunlar Cehennemi: Başlangıç</title>
     <desc lang="tr">Deneysel bir ilaç sayesinde insansı bir zekâya kavuşan şempanzeler insanlığa karşı amansız bir devrim başlatır.</desc>
@@ -8135,9 +7987,6 @@
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/17/220425534320e87ecbc8.jpg" />
     <episode-num system="onscreen">S3 E1</episode-num>
   </programme>
-  <programme start="20261130204000 +0300" stop="20261130220000 +0300" channel="KON TV">
-    <title lang="tr">Spor Gündemi</title>
-  </programme>
   <programme start="20261130204000 +0300" stop="20261130230000 +0300" channel="KON TV">
     <title lang="tr">Spor Gündemi</title>
     <desc lang="tr">Sporun ve futbolun adresi Spor Gündemi; kamuoyunun duygularına tercüman olmaya devam ediyor. Sahalardan haberler, tribünlerin heyecanı, perde arkası gelişmeler ve dahası Spor Gündemi'nde...</desc>
@@ -8691,23 +8540,11 @@
     <category lang="tr">Diğer</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/75/140524819015e87fbbce.jpg" />
   </programme>
-  <programme start="20261130200000 +0000" stop="20261130210000 +0000" channel="KIBRIS GENC TV">
-    <title lang="tr">Reklam + Tanıtım</title>
-    <desc lang="tr">"Reklam + Tanıtım", markaları, ürünleri ve projeleri en etkili biçimde ekrana taşıyan, yaratıcı fikirlerin ve pazarlama dünyasının nabzını tutan bir programdır.</desc>
-    <category lang="tr">Diğer</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/17/000528331361e87f1bca.jpg" />
-  </programme>
-  <programme start="20261130205000 +0300" stop="20261130210000 +0300" channel="KIBRIS GENC TV">
-    <title lang="tr">Reklam</title>
-  </programme>
   <programme start="20261130210000 +0000" stop="20261201040000 +0000" channel="KIBRIS GENC TV">
     <title lang="tr">Gece Bülteni</title>
     <desc lang="tr">Günün önemli gelişmelerini ve son dakika haberlerini izleyiciye aktaran kapsamlı bir haber programıdır. Siyasetten ekonomiye, yerel ve ulusal gelişmelerden dünya haberlerine kadar geniş bir yelpazede bilgi sunar. Günün özetini hızlı ve güvenilir biçimde aktararak, izleyicilerin gün sonunda olup biteni kaçırmamasını sağlar.</desc>
     <category lang="tr">Haber</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/53/000528331369e87f1bca.jpg" />
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130220000 +0300" channel="KIBRIS GENC TV">
-    <title lang="tr">Reklam + Tanıtım</title>
   </programme>
   <programme start="20261130220000 +0300" stop="20261130225000 +0300" channel="KIBRIS GENC TV">
     <title lang="tr">Trendy Uk</title>
@@ -9302,29 +9139,6 @@
     <desc lang="tr">Günün önemli gelişmelerini ve son dakika haberlerini izleyiciye aktaran kapsamlı bir haber programıdır. Siyasetten ekonomiye, yerel ve ulusal gelişmelerden dünya haberlerine kadar geniş bir yelpazede bilgi sunar. Günün özetini hızlı ve güvenilir biçimde aktararak, izleyicilerin gün sonunda olup biteni kaçırmamasını sağlar.</desc>
     <category lang="tr">Haber</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/20/000528099397e87f6bcc.jpg" />
-  </programme>
-  <programme start="20261130185500 +0000" stop="20261130212000 +0000" channel="2602">
-    <title lang="tr">Yüz Yüze</title>
-    <desc lang="tr">Bir FBI ajanı bombalı bir saldırıyı durdurmak için yüz nakli yaptırarak bir suçlunun kimliğine bürünür, buna karşılık aynı suçlu ajanın yüzünü çalar.</desc>
-    <credits>
-      <director>John Woo</director>
-      <actor>John Travolta</actor>
-      <actor>Nicolas Cage</actor>
-      <actor>Joan Allen</actor>
-      <actor>Alessandro Nivola</actor>
-      <actor>Gina Gershon</actor>
-      <actor>Dominique Swain</actor>
-      <actor>Nick Cassavetes</actor>
-      <actor>Harve Presnell</actor>
-    </credits>
-    <category lang="tr">Film</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/72/220426284091e87fbbce.jpg" />
-  </programme>
-  <programme start="20261130190000 +0300" stop="20261130220000 +0300" channel="2602">
-    <title lang="tr">Klip</title>
-  </programme>
-  <programme start="20261130193000 +0300" stop="20261130215500 +0300" channel="2602">
-    <title lang="tr">Yüz Yüze</title>
   </programme>
   <programme start="20261130212000 +0000" stop="20261130222000 +0000" channel="2602">
     <title lang="tr">Tutankamon'un Hazineleri</title>
@@ -10348,12 +10162,6 @@
     <category lang="tr">Belgesel</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/80/220424075750e8800bd0.jpg" />
     <episode-num system="onscreen">S18 E11</episode-num>
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130220000 +0000" channel="TRT HABER">
-    <title lang="tr">Gece Bakışı</title>
-    <desc lang="tr">Gündeme dair önemli olaylar, muhabir bağlantıları ve dosya haberler, Fuat Kozluklu moderatörlüğünde Gece Bakışı'nda izleyiciye aktarılıyor.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/33/220423705754e8800bd0.jpg" />
   </programme>
   <programme start="20261130204500 +0300" stop="20261130230000 +0300" channel="TRT HABER">
     <title lang="tr">Birinci Sayfa</title>
@@ -11912,44 +11720,8 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130205000 +0000" stop="20261130205500 +0000" channel="ntv">
-    <title lang="tr">Paranın Nabzı</title>
-    <desc lang="tr">Piyasalarda bugün ne oldu? Şu an ne oluyor, gelecekte ne olabilir?</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/15/220433261796e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130205000 +0300" stop="20261130205500 +0300" channel="ntv">
-    <title lang="tr">Piyasalar</title>
-  </programme>
-  <programme start="20261130205500 +0000" stop="20261130210000 +0000" channel="ntv">
-    <title lang="tr">Hava Durumu</title>
-    <desc lang="tr">Türkiye ile dünyanın bazı merkezlerinin hava koşulları, Hava Durumu kuşağında ekrana geliyor. İzleyiciler, gün içerisindeki sıcaklık, rüzgar ve yağış koşullarına dair belli aralıklarla bilgilendiriliyor.</desc>
-    <category lang="tr">Hava Durumu</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/6/220433261804e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130205500 +0300" stop="20261130210000 +0300" channel="ntv">
-    <title lang="tr">Hava Durumu</title>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130215000 +0000" channel="ntv">
-    <title lang="tr">Bugün Yarın</title>
-    <desc lang="tr">Güne damgasını vuran ya da ertesi günün gündemini yaratacak tüm konular bambaşka yönleriyle tartışılıyor. Siyasetin ve Türkiye gündeminin nabzı, konunun uzmanlarıyla Bugün Yarın'da atıyor.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/30/220432073859e8805bd2.jpg" />
-  </programme>
   <programme start="20261130210000 +0300" stop="20261130225500 +0300" channel="ntv">
     <title lang="tr">Doğrudan Siyaset</title>
-  </programme>
-  <programme start="20261130215000 +0000" stop="20261130215500 +0000" channel="ntv">
-    <title lang="tr">Paranın Nabzı</title>
-    <desc lang="tr">Piyasalarda bugün ne oldu? Şu an ne oluyor, gelecekte ne olabilir?</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/18/220432073867e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130215500 +0000" stop="20261130220000 +0000" channel="ntv">
-    <title lang="tr">Hava Durumu</title>
-    <desc lang="tr">Türkiye ile dünyanın bazı merkezlerinin hava koşulları, Hava Durumu kuşağında ekrana geliyor. İzleyiciler, gün içerisindeki sıcaklık, rüzgar ve yağış koşullarına dair belli aralıklarla bilgilendiriliyor.</desc>
-    <category lang="tr">Hava Durumu</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/81/220432074875e8805bd2.jpg" />
   </programme>
   <programme start="20261130220000 +0000" stop="20261130223500 +0000" channel="ntv">
     <title lang="tr">Bugün Yarın</title>
@@ -14438,32 +14210,8 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130173000 +0000" stop="20261130210000 +0000" channel="CNN TURK">
-    <title lang="tr">Tarafsız Bölge</title>
-    <desc lang="tr">Gündemin sıcak konuları, en tartışmalı başlıklar Ahmet Hakan ile gündeme tarafsız bölgeden bakan program Tarafsız Bölge'de tartışılıyor.</desc>
-    <category lang="tr">Tartışma</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261129/81/170020241271e8800bd0.jpg" />
-  </programme>
   <programme start="20261130203000 +0300" stop="20261201000000 +0300" channel="CNN TURK">
     <title lang="tr">Tarafsız Bölge</title>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130213000 +0000" channel="CNN TURK">
-    <title lang="tr">Tarafsız Bölge</title>
-    <desc lang="tr">Gündemin sıcak konuları, en tartışmalı başlıklar Ahmet Hakan ile gündeme tarafsız bölgeden bakan program Tarafsız Bölge'de tartışılıyor.</desc>
-    <category lang="tr">Tartışma</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261129/44/220439927711e87fbbce.jpg" />
-  </programme>
-  <programme start="20261130213000 +0000" stop="20261130215700 +0000" channel="CNN TURK">
-    <title lang="tr">Tarafsız Bölge</title>
-    <desc lang="tr">Gündemin sıcak konuları, en tartışmalı başlıklar Ahmet Hakan ile gündeme tarafsız bölgeden bakan program Tarafsız Bölge'de tartışılıyor.</desc>
-    <category lang="tr">Tartışma</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261129/65/220439927717e87fbbce.jpg" />
-  </programme>
-  <programme start="20261130215700 +0000" stop="20261130220000 +0000" channel="CNN TURK">
-    <title lang="tr">Hava Durumu</title>
-    <desc lang="tr">Türkiye ile dünyadan bazı merkezlerin hava koşulları ekrana geliyor. İzleyici, gün içerisindeki sıcaklık, rüzgar ve yağış koşullarına dair belli aralıklarla bilgilendiriliyor.</desc>
-    <category lang="tr">Hava Durumu</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/46/220448364129e87f6bcc.jpg" />
   </programme>
   <programme start="20261130220000 +0000" stop="20261130225800 +0000" channel="CNN TURK">
     <title lang="tr">Tarafsız Bölge</title>
@@ -17930,21 +17678,6 @@
     <category lang="tr">Magazin</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/88/140556815386e8800bd0.jpg" />
   </programme>
-  <programme start="20261130190000 +0300" stop="20261130210000 +0300" channel="HABERTURK">
-    <title lang="tr">Ana Haber Bülteni</title>
-    <desc lang="tr">Dünyada ve Türkiye'de olup biten her şey, günün gelişmeleri ve son dakika haberleri, canlı bağlantılarla ve uzman konukların katılımıyla ekrana geliyor.</desc>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20250620804337.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130220000 +0000" channel="HABERTURK">
-    <title lang="tr">Gece Raporu</title>
-    <desc lang="tr">Sıcak gelişmelerin ve dikkat çeken olayların ele alındığı, yorumların ve analizlerin yapıldığı Gece Raporu, Evren Aydın'ın sunumuyla ekrana geliyor.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/22/220419711886e87f1bca.jpg" />
-  </programme>
   <programme start="20261130203000 +0300" stop="20261130230000 +0300" channel="HABERTURK">
     <title lang="tr">Nedir Ne Değildir ?</title>
   </programme>
@@ -18217,18 +17950,6 @@
   </programme>
   <programme start="20261202230000 +0300" stop="20261203010000 +0300" channel="HABERTURK">
     <title lang="tr">Gece Raporu</title>
-  </programme>
-  <programme start="20261130190000 +0300" stop="20261130210000 +0300" channel="ulke.tv">
-    <title lang="tr">Şahin Karakaya İle Haber Servisi</title>
-  </programme>
-  <programme start="20261130190000 +0300" stop="20261130210000 +0300" channel="ulke.tv">
-    <title lang="tr">Haber Servisi</title>
-    <desc lang="tr">Haber Servisi günün öne çıkan bütün gelişmelerini ekrana taşıyor. Yurttan ve dünyadan sıcak gelişmeler, olayların perde arkasında yaşananlar, hayata dokunan haberler ve ekonomi gündemine dair tüm başlıklar Haber Servisi'nde konuşuluyor. Günün öne çıkan olaylarıyla ilgili canlı yayın bağlantıları, alanında uzman konukların görüşleri Haber Servisi'nde. . .</desc>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224234.tmp.tivibu.com.tr:6430/images/prevueposter/20260718193713.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
   </programme>
   <programme start="20261130200000 +0000" stop="20261130223000 +0000" channel="ulke.tv">
     <title lang="tr">Ülkede Bu Gece</title>
@@ -18803,15 +18524,6 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130203000 +0000" stop="20261130213000 +0000" channel="2951">
-    <title lang="tr">Alman Kuzusu</title>
-    <desc lang="tr">Jens henüz 3 yaşındayken, Çankırılı Şerife teyzeye emanet edilir. Büyüyüp Alman genç bir doktor olan Jens Glaser, ayrılan asistanı yerine onu büyüten Türk ailenin kızı olan Zeynep'i alır. Dizi, Jens'in Zeynep'e ve ailesine yakınlaşabilmek için radikal bir karar alıp Musti'ye dönüşmesi etrafında gelişen olayları konu alıyor.</desc>
-    <category lang="tr">Dizi</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261129/48/150028920350e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130203000 +0300" stop="20261130220000 +0300" channel="2951">
-    <title lang="tr">Seksenler</title>
-  </programme>
   <programme start="20261130213000 +0000" stop="20261130223000 +0000" channel="2951">
     <title lang="tr">Hayat Almanya</title>
     <desc lang="tr">Almanya'da yaşayan Türkleri ilgilendiren sosyal güvenlik, hukuk, çalışma hayatı ve günlük yaşama dair konularda bilgilendirici rehberlik sunuluyor.</desc>
@@ -19076,30 +18788,6 @@
   </programme>
   <programme start="20261202233000 +0300" stop="20261203003000 +0300" channel="2951">
     <title lang="tr">Alman Kuzusu</title>
-  </programme>
-  <programme start="20261130200000 +0300" stop="20261130211500 +0300" channel="3858">
-    <title lang="tr">Altaylardan Tuna'ya</title>
-  </programme>
-  <programme start="20261130203000 +0000" stop="20261130211500 +0000" channel="3858">
-    <title lang="tr">Sence Bilir Mi?</title>
-    <desc lang="tr">İzleyicinin kendisini gözden geçirme, bildiklerini sınama, bilmediklerini öğrenme imkanı sağlayan hafta içi beş gün izleyicisine keyifli, öğretici, eğlenceli bir deneyim sunan yarışma programıdır.</desc>
-    <category lang="tr">Yarışma</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/20/220427173290e87f1bca.jpg" />
-  </programme>
-  <programme start="20261130211500 +0000" stop="20261130213000 +0000" channel="3858">
-    <title lang="tr">Gönül Gözüyle</title>
-    <desc lang="tr">İnancın, kültürün ve geleneğin izinde. Bu program, tartışmalar, röportajlar ve samimi sohbetlerle, anlam dünyamızı şekillendiren kavramların gündelik hayatımıza nasıl yansıdığını gözler önüne seriyor. İzleyicisini derin düşüncelere davet ederken, hayatın özüne dair yeni kapılar aralıyor.</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/62/220421028397e87f1bca.jpg" />
-  </programme>
-  <programme start="20261130211500 +0300" stop="20261130213500 +0300" channel="3858">
-    <title lang="tr">Gönül Gözüyle</title>
-  </programme>
-  <programme start="20261130213000 +0000" stop="20261130220000 +0000" channel="3858">
-    <title lang="tr">Avaz Gündem</title>
-    <desc lang="tr">Hedef Coğrafyamız ağırlıklı haber bülteni programı.</desc>
-    <category lang="tr">Diğer</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/26/220421028402e87f1bca.jpg" />
   </programme>
   <programme start="20261130213500 +0300" stop="20261130220500 +0300" channel="3858">
     <title lang="tr">Zamana Konuşanlar</title>
@@ -19970,23 +19658,6 @@
   <programme start="20261202233000 +0300" stop="20261203001500 +0300" channel="3858">
     <title lang="tr">Sence Bilir Mi?</title>
   </programme>
-  <programme start="20261130193000 +0000" stop="20261130214000 +0000" channel="TRT Kurdi.tr">
-    <title lang="tr">Seksenler (Salên Heştêyan)</title>
-    <desc lang="tr">Seksenli yıllarda İstanbul'un küçük bir mahallesinde yaşayan insanların hikâyesi anlatılıyor. Her sahnesiyle tam bir dönem dizisi... Hem nostaljik, hem enerjik, hem de çok komik...</desc>
-    <credits>
-      <director>Bora Tekay</director>
-      <actor>Rasim Öztekin</actor>
-      <actor>Özlem Türkad</actor>
-      <actor>Şoray Uzun</actor>
-      <actor>Yasemin Çonka</actor>
-    </credits>
-    <category lang="tr">Dizi</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/74/220426897480e8800bd0.jpg" />
-    <country lang="tr">TR</country>
-  </programme>
-  <programme start="20261130200000 +0300" stop="20261130213000 +0300" channel="TRT Kurdi.tr">
-    <title lang="tr">Türkülerimiz (Stranbêj)</title>
-  </programme>
   <programme start="20261130213000 +0300" stop="20261130223000 +0300" channel="TRT Kurdi.tr">
     <title lang="tr">Gezgin (Gerayi)</title>
   </programme>
@@ -20349,23 +20020,6 @@
   </programme>
   <programme start="20261202230500 +0300" stop="20261203005500 +0300" channel="TRT Kurdi.tr">
     <title lang="tr">Ah Eski Günler (Rojen Bere)</title>
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130220000 +0000" channel="A PARA">
-    <title lang="tr">Biz Bize</title>
-    <desc lang="tr">Her hafta sinema, tiyatro, dizi ve müzik dünyasından ünlü isimleri stüdyoda ağırlayan programda sanatçıların projeleri, özel hayatları ve güncel gelişmeler üzerine keyifli sohbetler gerçekleştiriliyor.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/90/220439728477e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130200000 +0300" stop="20261130210000 +0300" channel="A PARA">
-    <title lang="tr">Muhteşem Düetler</title>
-  </programme>
-  <programme start="20261130200000 +0300" stop="20261130210000 +0300" channel="A PARA">
-    <title lang="tr">Sır Küpü</title>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20261012322347.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
   </programme>
   <programme start="20261130210000 +0300" stop="20261130230000 +0300" channel="A PARA">
     <title lang="tr">Hatırla Sevgili</title>
@@ -21567,69 +21221,6 @@
     <title lang="tr">İzlence</title>
     <category lang="tr">Aktüalite</category>
     <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20261012322347.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130203000 +0000" stop="20261130210000 +0000" channel="TRT.world">
-    <title lang="tr">Strait Talk</title>
-    <desc lang="tr">An inside look at the players and policymakers who are shaping the world we live in. To give you a unique perspective on global events.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/63/220430339064e87fbbce.jpg" />
-  </programme>
-  <programme start="20261130203000 +0300" stop="20261130210000 +0300" channel="TRT.world">
-    <title lang="tr">Strait Talk</title>
-  </programme>
-  <programme start="20261130203000 +0300" stop="20261130210000 +0300" channel="TRT.world">
-    <title lang="tr">Just 2 Degrees</title>
-    <desc lang="tr">A rise of just two degrees in average temperatures means catastrophe for planet Earth. TRT World looks at the cold, hard truths behind a warming planet.</desc>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20250718827523.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130213000 +0000" channel="TRT.world">
-    <title lang="tr">News - London</title>
-    <desc lang="tr">TRT World brings the latest news from around the globe when it happens.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/15/220430339072e87fbbce.jpg" />
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130213000 +0300" channel="TRT.world">
-    <title lang="tr">News London</title>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130211500 +0300" channel="TRT.world">
-    <title lang="tr">News - London</title>
-    <desc lang="tr">TRT World brings the latest news from around the globe when it happens.</desc>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20250718828281.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130211500 +0300" stop="20261130213000 +0300" channel="TRT.world">
-    <title lang="tr">Newsfeed</title>
-    <desc lang="tr">Newsfeed reflects the day`s events and opinions,as reported or discussed on social media.</desc>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20250718827266.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130213000 +0000" stop="20261130220000 +0000" channel="TRT.world">
-    <title lang="tr">Roundtable</title>
-    <desc lang="tr">Ideas are changing our world. See them discussed and dissected, every weekday.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/81/220430339080e87fbbce.jpg" />
-  </programme>
-  <programme start="20261130213000 +0300" stop="20261130220000 +0300" channel="TRT.world">
-    <title lang="tr">Roundtable</title>
-  </programme>
-  <programme start="20261130213000 +0300" stop="20261130220000 +0300" channel="TRT.world">
-    <title lang="tr">The Future With Hannah Fry - The 150 Year Life</title>
-    <desc lang="tr">Mathematician Professor Hannah Fry explores the technology promised to transform the lives of millions of people living with disabilities.</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261108361761.jpg" />
     <rating system="TR">
       <value>0+</value>
     </rating>
@@ -23568,69 +23159,6 @@
     <desc lang="tr">Every week, Africa Matters will bring you the untold, under-reported stories from across the continent and we'll also unpack the issues that matter to Africans.</desc>
     <category lang="tr">Haber</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/7/220428400874e87f6bcc.jpg" />
-  </programme>
-  <programme start="20261130205000 +0000" stop="20261130205500 +0000" channel="anews">
-    <title lang="tr">Sports</title>
-    <desc lang="tr">All about the sports.</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/78/160036251232e8800bd0.jpg" />
-  </programme>
-  <programme start="20261130205000 +0300" stop="20261130205500 +0300" channel="anews">
-    <title lang="tr">Sports</title>
-  </programme>
-  <programme start="20261130205500 +0000" stop="20261130210000 +0000" channel="anews">
-    <title lang="tr">Weather</title>
-    <desc lang="tr">All about the weather.</desc>
-    <category lang="tr">Hava Durumu</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/58/160036251240e8800bd0.jpg" />
-  </programme>
-  <programme start="20261130205500 +0300" stop="20261130210000 +0300" channel="anews">
-    <title lang="tr">Weather &amp; Advertorial</title>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130212500 +0000" channel="anews">
-    <title lang="tr">Newshour</title>
-    <desc lang="tr">Take the pulse of the day with all the latest updates and breaking news on Newshour.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/53/160036251248e8800bd0.jpg" />
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130212500 +0300" channel="anews">
-    <title lang="tr">Newshour</title>
-  </programme>
-  <programme start="20261130212500 +0000" stop="20261130213000 +0000" channel="anews">
-    <title lang="tr">Finance And Markets</title>
-    <desc lang="tr">All about the finance world.</desc>
-    <category lang="tr">Finans</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/4/160036252256e8800bd0.jpg" />
-  </programme>
-  <programme start="20261130212500 +0300" stop="20261130213000 +0300" channel="anews">
-    <title lang="tr">Finance And Markets</title>
-  </programme>
-  <programme start="20261130213000 +0000" stop="20261130215000 +0000" channel="anews">
-    <title lang="tr">Newshour</title>
-    <desc lang="tr">Take the pulse of the day with all the latest updates and breaking news on Newshour.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/42/160036252264e8800bd0.jpg" />
-  </programme>
-  <programme start="20261130213000 +0300" stop="20261130215000 +0300" channel="anews">
-    <title lang="tr">Newshour</title>
-  </programme>
-  <programme start="20261130215000 +0000" stop="20261130215500 +0000" channel="anews">
-    <title lang="tr">Sports</title>
-    <desc lang="tr">All about the sports.</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/23/160036252272e8800bd0.jpg" />
-  </programme>
-  <programme start="20261130215000 +0300" stop="20261130215500 +0300" channel="anews">
-    <title lang="tr">Sports</title>
-  </programme>
-  <programme start="20261130215500 +0000" stop="20261130220000 +0000" channel="anews">
-    <title lang="tr">Weather</title>
-    <desc lang="tr">All about the weather.</desc>
-    <category lang="tr">Hava Durumu</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/31/160036252280e8800bd0.jpg" />
-  </programme>
-  <programme start="20261130215500 +0300" stop="20261130220000 +0300" channel="anews">
-    <title lang="tr">Weather &amp; Advertorial</title>
   </programme>
   <programme start="20261130220000 +0000" stop="20261130224500 +0000" channel="anews">
     <title lang="tr">Newshour</title>
@@ -25642,15 +25170,6 @@
     <category lang="tr">Haber</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/0/220435337680e8805bd2.jpg" />
   </programme>
-  <programme start="20261130201000 +0000" stop="20261130211500 +0000" channel="TRT BELGESEL">
-    <title lang="tr">Ormanın Sırrı Karakulak</title>
-    <desc lang="tr">Anadolu yaban hayatının en az bilinen türlerinden biri olan karakulak, tehdit altındaki yaşam alanlarında var olma savaşı veriyor. 'Ormanın Sırrı: Karakulak' belgeseli, bu gizemli yabani kedinin ve onu koruma çabalarının öyküsünü anlatıyor.</desc>
-    <category lang="tr">Belgesel</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/86/220431479123e87f1bca.jpg" />
-  </programme>
-  <programme start="20261130204500 +0300" stop="20261130214000 +0300" channel="TRT BELGESEL">
-    <title lang="tr">Anadolu İnsanı</title>
-  </programme>
   <programme start="20261130211500 +0000" stop="20261130221000 +0000" channel="TRT BELGESEL">
     <title lang="tr">Keşif Gezisi</title>
     <category lang="tr">Belgesel</category>
@@ -26422,9 +25941,6 @@
     <category lang="tr">Diğer</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/24/220421333522e8805bd2.jpg" />
   </programme>
-  <programme start="20261130190000 +0300" stop="20261130210000 +0300" channel="TRT SPOR">
-    <title lang="tr">Dakika Skor</title>
-  </programme>
   <programme start="20261130190000 +0300" stop="20261130230000 +0300" channel="TRT SPOR">
     <title lang="tr">Dakika Skor</title>
     <desc lang="tr">Süper lig maçlarının canlı heyecanı Dakika Skor'da yaşanıyor.İbrahim Kırkayak'ın sunumu; Tarık Üstün'ün yorumlarıyla maçların canlı analizi, özet görüntüler ve canlı bağlantılar Dakika Skor'da.</desc>
@@ -26433,12 +25949,6 @@
     <rating system="TR">
       <value>0+</value>
     </rating>
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130220000 +0000" channel="TRT SPOR">
-    <title lang="tr">Stadyum</title>
-    <desc lang="tr">Süper Lig heyecanı, Türkiye'nin ekran klasiği Stadyum'da yaşanıyor. Maçların özet görüntüleri, değerlendirmeleri ve canlı bağlantıları Stadyum'da.</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261129/81/140019340284e8800bd0.jpg" />
   </programme>
   <programme start="20261130210000 +0300" stop="20261130230000 +0300" channel="TRT SPOR">
     <title lang="tr">Dakika Skor</title>
@@ -26577,15 +26087,6 @@
   </programme>
   <programme start="20261130180000 +0300" stop="20261130223000 +0300" channel="BEIN SPORTS HABER">
     <title lang="tr">beIN Maç Zamanı</title>
-  </programme>
-  <programme start="20261130180000 +0300" stop="20261130210000 +0300" channel="BEIN SPORTS HABER">
-    <title lang="tr">beIN Maç Zamanı</title>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130213000 +0300" channel="BEIN SPORTS HABER">
-    <title lang="tr">TFF 1.Lig Maç Özetleri</title>
-  </programme>
-  <programme start="20261130213000 +0300" stop="20261130220000 +0300" channel="BEIN SPORTS HABER">
-    <title lang="tr">This is Paris</title>
   </programme>
   <programme start="20261130220000 +0300" stop="20261130221500 +0300" channel="BEIN SPORTS HABER">
     <title lang="tr">Premier League Golleri</title>
@@ -26899,20 +26400,6 @@
   <programme start="20261203220000 +0300" stop="20261203230000 +0300" channel="BEIN SPORTS HABER">
     <title lang="tr">Keşfet</title>
   </programme>
-  <programme start="20261130180000 +0300" stop="20261130210000 +0300" channel="A SPOR">
-    <title lang="tr">Maç Günü</title>
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130220000 +0000" channel="A SPOR">
-    <title lang="tr">90+1</title>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/10/220423560756e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130214500 +0300" channel="A SPOR">
-    <title lang="tr">Skorbord</title>
-  </programme>
-  <programme start="20261130214500 +0300" stop="20261130220000 +0300" channel="A SPOR">
-    <title lang="tr">Devre Arası</title>
-  </programme>
   <programme start="20261130220000 +0000" stop="20261130230000 +0000" channel="A SPOR">
     <title lang="tr">Takım Oyunu</title>
     <desc lang="tr">Maçların değerlendirmesi, analizler, canlı bağlantılar ve sıcak haberler Takım Oyunu'nda ekrana geliyor.</desc>
@@ -27190,21 +26677,6 @@
     <desc lang="tr">1. Tur (Canlı).</desc>
     <category lang="tr">Spor</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/29/220429354168e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130193000 +0300" stop="20261130210000 +0300" channel="Eurosport 1">
-    <title lang="tr">Kayakla Atlama: Dünya Kupası</title>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130220000 +0300" channel="Eurosport 1">
-    <title lang="tr">Snooker: Birleşik Krallık Şampiyonası</title>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130220000 +0300" channel="Eurosport 1">
-    <title lang="tr">Birleşik Krallık Şampiyonası</title>
-    <desc lang="tr">1. Tur (Tekrar).</desc>
-    <category lang="tr">Snooker</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20260612153495.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
   </programme>
   <programme start="20261130220000 +0300" stop="20261201013000 +0300" channel="Eurosport 1">
     <title lang="tr">Snooker: Birleşik Krallık Şampiyonası</title>
@@ -27802,18 +27274,6 @@
     <desc lang="tr">Erkekler İniş 1. Gün , Beaver Creek / ABD (Tekrar).</desc>
     <category lang="tr">Spor</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/42/220423014340e87f1bca.jpg" />
-  </programme>
-  <programme start="20261130201500 +0300" stop="20261130210000 +0300" channel="FX">
-    <title lang="tr">Murdoch Gizemleri</title>
-  </programme>
-  <programme start="20261130205000 +0300" stop="20261130213000 +0300" channel="FX">
-    <title lang="tr">How I Met Your Mother</title>
-    <desc lang="tr">How I Met Your Mother, Ted (Josh Radnor) ve nasıl aşık olduğu ile ilgili bir komedi.  Her şey Ted'in en yakın arkadaşı Marshall'ın (Jason Segel) uzun süredir birlikte olduğu anaokulu öğretmeni kız arkadaşı Lily'e (Alsyson Hannigan) evlenme teklif etmeye karar vermesiyle başlıyor.</desc>
-    <category lang="tr">Dizi</category>
-    <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20230825106969.jpg" />
-    <rating system="TR">
-      <value>7+</value>
-    </rating>
   </programme>
   <programme start="20261130210000 +0300" stop="20261130223000 +0300" channel="FX">
     <title lang="tr">And Then There Were None</title>
@@ -28931,20 +28391,11 @@
       <value>13+</value>
     </rating>
   </programme>
-  <programme start="20261130203000 +0300" stop="20261130205500 +0300" channel="TRT COCUK">
-    <title lang="tr">Köstebekgiller</title>
-  </programme>
   <programme start="20261130205000 +0000" stop="20261201032700 +0000" channel="TRT COCUK">
     <title lang="tr">Sagun</title>
     <desc lang="tr">Sagun, Umay, Ateş ve Ayaz Amca ile tanışmaya hazır mısınız? Ailesini arayan Sagun, bir yandan zorluklarla mücadele ederken bir yandan da arkadaşlarıyla maceradan maceraya atılıyor.</desc>
     <category lang="tr">Çocuk</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/9/220431005842e87f6bcc.jpg" />
-  </programme>
-  <programme start="20261130205500 +0300" stop="20261130212000 +0300" channel="TRT COCUK">
-    <title lang="tr">Pırdino</title>
-  </programme>
-  <programme start="20261130212000 +0300" stop="20261130214500 +0300" channel="TRT COCUK">
-    <title lang="tr">Nils ve Uçan Kaz</title>
   </programme>
   <programme start="20261130214500 +0300" stop="20261130221000 +0300" channel="TRT COCUK">
     <title lang="tr">Heidi</title>
@@ -29801,50 +29252,6 @@
   <programme start="20261202235000 +0300" stop="20261203001500 +0300" channel="TRT COCUK">
     <title lang="tr">Sagun</title>
   </programme>
-  <programme start="20261130203000 +0300" stop="20261130210000 +0300" channel="MINIKA COCUK">
-    <title lang="tr">Milo</title>
-  </programme>
-  <programme start="20261130204500 +0000" stop="20261130210000 +0000" channel="MINIKA COCUK">
-    <title lang="tr">Neşeli Dünyam</title>
-    <desc lang="tr">Çok uzaklardan gelen iki sevimli kardeş, Neşe'nin dünyasına ortak oluyor.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/77/220439010591e87fbbce.jpg" />
-    <episode-num system="onscreen">S5 E4</episode-num>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130211500 +0000" channel="MINIKA COCUK">
-    <title lang="tr">İstanbul Muhafızları</title>
-    <desc lang="tr">İstanbul'u ne kadar tanıyorsun? Kimbilir bilmediğin ne çok şey var? İşte sana eğlenceli bir fırsat. Mehmet, Zeynep, Elif ve Ali ile birlikte İstanbul'u hem karış karış tanıyacak, hem de her bölümde Gürgen ve adamlarının yaşattığı problemleri çözeceksin.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/54/220423255407e87ecbc8.jpg" />
-    <episode-num system="onscreen">S2 E5</episode-num>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130213000 +0300" channel="MINIKA COCUK">
-    <title lang="tr">İstanbul Muhafızları</title>
-  </programme>
-  <programme start="20261130211500 +0000" stop="20261130213000 +0000" channel="MINIKA COCUK">
-    <title lang="tr">İstanbul Muhafızları</title>
-    <desc lang="tr">İstanbul'u ne kadar tanıyorsun? Kimbilir bilmediğin ne çok şey var? İşte sana eğlenceli bir fırsat. Mehmet, Zeynep, Elif ve Ali ile birlikte İstanbul'u hem karış karış tanıyacak, hem de her bölümde Gürgen ve adamlarının yaşattığı problemleri çözeceksin.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/2/220423255415e87ecbc8.jpg" />
-    <episode-num system="onscreen">S2 E6</episode-num>
-  </programme>
-  <programme start="20261130213000 +0000" stop="20261130214500 +0000" channel="MINIKA COCUK">
-    <title lang="tr">Maceracı Yüzgeçler</title>
-    <desc lang="tr">Her biri birbirinden farklı sevimli balıkların renkli maceralarına hazır olun.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/15/220423255423e87ecbc8.jpg" />
-    <episode-num system="onscreen">S1 E13</episode-num>
-  </programme>
-  <programme start="20261130213000 +0300" stop="20261130220000 +0300" channel="MINIKA COCUK">
-    <title lang="tr">Weasy Ailesi</title>
-  </programme>
-  <programme start="20261130214500 +0000" stop="20261130220000 +0000" channel="MINIKA COCUK">
-    <title lang="tr">Maceracı Yüzgeçler</title>
-    <desc lang="tr">Her biri birbirinden farklı sevimli balıkların renkli maceralarına hazır olun.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/59/220423256431e87ecbc8.jpg" />
-    <episode-num system="onscreen">S1 E14</episode-num>
-  </programme>
   <programme start="20261130220000 +0000" stop="20261130221500 +0000" channel="MINIKA COCUK">
     <title lang="tr">Maceracı Yüzgeçler</title>
     <desc lang="tr">Her biri birbirinden farklı sevimli balıkların renkli maceralarına hazır olun.</desc>
@@ -30293,71 +29700,6 @@
   <programme start="20261202233000 +0300" stop="20261203000000 +0300" channel="MINIKA COCUK">
     <title lang="tr">Neşeli Dünyam</title>
   </programme>
-  <programme start="20261130203000 +0300" stop="20261130210000 +0300" channel="MINIKA GO">
-    <title lang="tr">Grosha Ve Mr. B.</title>
-  </programme>
-  <programme start="20261130205200 +0000" stop="20261130210000 +0000" channel="MINIKA GO">
-    <title lang="tr">Koyun Shaun</title>
-    <desc lang="tr">Koyun Shaun’un çılgın çiftliğine hoş geldiniz! Burada hareket ve eğlence hiç bitmiyor. Çiftliğin en haylaz koyunu Shaun, kuzeni Timmy ve arkadaşlarıyla birlikte çoban köpeği Blitzer ve Çiftçi’yi çileden çıkartıyor.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/38/220505962305e87fbbce.jpg" />
-    <episode-num system="onscreen">S7 E15</episode-num>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130210700 +0000" channel="MINIKA GO">
-    <title lang="tr">Oscar Çöllerde</title>
-    <desc lang="tr">Kavurucu sıcakların ortasında bir çölde Kertenkele Oscar’ın su ve yemek ararken karşılaştığı komik ve talihsiz olaylar dizisi... Bu macerada Oscar’ın şanssızlığı yemek ve su arayan tek kişinin o olmaması... Tilki Popy, Sırtlan Harchi ve Akbaba Buck da aynı arayışın içinde ve çelimsiz Kertenkele Oscar’a kıyasla biraz daha güçlüler.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/86/220425614986e87f1bca.jpg" />
-    <episode-num system="onscreen">S1 E38</episode-num>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130213000 +0300" channel="MINIKA GO">
-    <title lang="tr">Sonic Boom</title>
-  </programme>
-  <programme start="20261130210700 +0000" stop="20261130211500 +0000" channel="MINIKA GO">
-    <title lang="tr">Oscar Çöllerde</title>
-    <desc lang="tr">Kavurucu sıcakların ortasında bir çölde Kertenkele Oscar’ın su ve yemek ararken karşılaştığı komik ve talihsiz olaylar dizisi... Bu macerada Oscar’ın şanssızlığı yemek ve su arayan tek kişinin o olmaması... Tilki Popy, Sırtlan Harchi ve Akbaba Buck da aynı arayışın içinde ve çelimsiz Kertenkele Oscar’a kıyasla biraz daha güçlüler.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/55/220425614994e87f1bca.jpg" />
-    <episode-num system="onscreen">S1 E39</episode-num>
-  </programme>
-  <programme start="20261130211500 +0000" stop="20261130212200 +0000" channel="MINIKA GO">
-    <title lang="tr">Oscar Çöllerde</title>
-    <desc lang="tr">Kavurucu sıcakların ortasında bir çölde Kertenkele Oscar’ın su ve yemek ararken karşılaştığı komik ve talihsiz olaylar dizisi... Bu macerada Oscar’ın şanssızlığı yemek ve su arayan tek kişinin o olmaması... Tilki Popy, Sırtlan Harchi ve Akbaba Buck da aynı arayışın içinde ve çelimsiz Kertenkele Oscar’a kıyasla biraz daha güçlüler.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/5/220425614002e87f1bca.jpg" />
-    <episode-num system="onscreen">S1 E40</episode-num>
-  </programme>
-  <programme start="20261130212200 +0000" stop="20261130213000 +0000" channel="MINIKA GO">
-    <title lang="tr">Oscar Çöllerde</title>
-    <desc lang="tr">Kavurucu sıcakların ortasında bir çölde Kertenkele Oscar’ın su ve yemek ararken karşılaştığı komik ve talihsiz olaylar dizisi... Bu macerada Oscar’ın şanssızlığı yemek ve su arayan tek kişinin o olmaması... Tilki Popy, Sırtlan Harchi ve Akbaba Buck da aynı arayışın içinde ve çelimsiz Kertenkele Oscar’a kıyasla biraz daha güçlüler.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/42/220425614010e87f1bca.jpg" />
-    <episode-num system="onscreen">S1 E41</episode-num>
-  </programme>
-  <programme start="20261130213000 +0000" stop="20261130214000 +0000" channel="MINIKA GO">
-    <title lang="tr">Hızlı Ayaklar</title>
-    <desc lang="tr">Ali, normal bir okulda okurken yetenek tarama testine katılır. Bu test sonucunda Ali'nin fiziksel özellikleri ve yetenekleri sayesinde, iyi bir eğitim de alarak olimpiyat branşlarında yarışabilecek seviyede olduğu anlaşılır. Ardından spor okuluna alınır. Burada üst düzey fiziksel yeteneklere sahip arkadaşlarıyla tanışır ve\nmacera başlar.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/54/220425615018e87f1bca.jpg" />
-    <episode-num system="onscreen">S1 E42</episode-num>
-  </programme>
-  <programme start="20261130213000 +0300" stop="20261130220000 +0300" channel="MINIKA GO">
-    <title lang="tr">Koyun Shaun</title>
-  </programme>
-  <programme start="20261130214000 +0000" stop="20261130215000 +0000" channel="MINIKA GO">
-    <title lang="tr">Hızlı Ayaklar</title>
-    <desc lang="tr">Ali, normal bir okulda okurken yetenek tarama testine katılır. Bu test sonucunda Ali'nin fiziksel özellikleri ve yetenekleri sayesinde, iyi bir eğitim de alarak olimpiyat branşlarında yarışabilecek seviyede olduğu anlaşılır. Ardından spor okuluna alınır. Burada üst düzey fiziksel yeteneklere sahip arkadaşlarıyla tanışır ve\nmacera başlar.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/36/220425615026e87f1bca.jpg" />
-    <episode-num system="onscreen">S1 E43</episode-num>
-  </programme>
-  <programme start="20261130215000 +0000" stop="20261130220000 +0000" channel="MINIKA GO">
-    <title lang="tr">Hızlı Ayaklar</title>
-    <desc lang="tr">Ali, normal bir okulda okurken yetenek tarama testine katılır. Bu test sonucunda Ali'nin fiziksel özellikleri ve yetenekleri sayesinde, iyi bir eğitim de alarak olimpiyat branşlarında yarışabilecek seviyede olduğu anlaşılır. Ardından spor okuluna alınır. Burada üst düzey fiziksel yeteneklere sahip arkadaşlarıyla tanışır ve\nmacera başlar.</desc>
-    <category lang="tr">Çocuk</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/12/220425615034e87f1bca.jpg" />
-    <episode-num system="onscreen">S1 E44</episode-num>
-  </programme>
   <programme start="20261130220000 +0000" stop="20261130221500 +0000" channel="MINIKA GO">
     <title lang="tr">İstanbul Muhafızları</title>
     <desc lang="tr">İstanbul'u ne kadar tanıyorsun? Kimbilir bilmediğin ne çok şey var? İşte sana eğlenceli bir fırsat. Mehmet, Zeynep, Elif ve Ali ile birlikte İstanbul'u hem karış karış tanıyacak, hem de her bölümde Gürgen ve adamlarının yaşattığı problemleri çözeceksin.</desc>
@@ -30798,54 +30140,6 @@
   </programme>
   <programme start="20261202233000 +0300" stop="20261203000000 +0300" channel="MINIKA GO">
     <title lang="tr">Koyun Shaun</title>
-  </programme>
-  <programme start="20261130205400 +0300" stop="20261130205500 +0300" channel="BABY TV">
-    <title lang="tr">Şarkılar &amp; Kafiyeler</title>
-  </programme>
-  <programme start="20261130205500 +0300" stop="20261130210000 +0300" channel="BABY TV">
-    <title lang="tr">Küçük Lola Şehirde</title>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130210500 +0300" channel="BABY TV">
-    <title lang="tr">Küçük Lola Şehirde</title>
-  </programme>
-  <programme start="20261130210500 +0300" stop="20261130211000 +0300" channel="BABY TV">
-    <title lang="tr">Küçük Lola Şehirde</title>
-  </programme>
-  <programme start="20261130211000 +0300" stop="20261130211500 +0300" channel="BABY TV">
-    <title lang="tr">Küçük Lola Çiftlikte</title>
-  </programme>
-  <programme start="20261130211500 +0300" stop="20261130212000 +0300" channel="BABY TV">
-    <title lang="tr">Küçük Lola Çiftlikte</title>
-  </programme>
-  <programme start="20261130212000 +0300" stop="20261130212400 +0300" channel="BABY TV">
-    <title lang="tr">Ahoy Lolipoplar</title>
-  </programme>
-  <programme start="20261130212400 +0300" stop="20261130212900 +0300" channel="BABY TV">
-    <title lang="tr">Salyangoz İzi</title>
-  </programme>
-  <programme start="20261130212900 +0300" stop="20261130213400 +0300" channel="BABY TV">
-    <title lang="tr">Salyangoz İzi</title>
-  </programme>
-  <programme start="20261130213400 +0300" stop="20261130213600 +0300" channel="BABY TV">
-    <title lang="tr">Şarkılar &amp; Kafiyeler</title>
-  </programme>
-  <programme start="20261130213600 +0300" stop="20261130213800 +0300" channel="BABY TV">
-    <title lang="tr">Şarkılar &amp; Kafiyeler</title>
-  </programme>
-  <programme start="20261130213800 +0300" stop="20261130213900 +0300" channel="BABY TV">
-    <title lang="tr">Şarkılar &amp; Kafiyeler</title>
-  </programme>
-  <programme start="20261130213900 +0300" stop="20261130214400 +0300" channel="BABY TV">
-    <title lang="tr">Gezginler</title>
-  </programme>
-  <programme start="20261130214400 +0300" stop="20261130214900 +0300" channel="BABY TV">
-    <title lang="tr">Pix ve Leo</title>
-  </programme>
-  <programme start="20261130214900 +0300" stop="20261130215200 +0300" channel="BABY TV">
-    <title lang="tr">Mowgli: Ormana Hoş Geldin</title>
-  </programme>
-  <programme start="20261130215200 +0300" stop="20261130215900 +0300" channel="BABY TV">
-    <title lang="tr">Zeina'nın Dedektiflik Bürosu</title>
   </programme>
   <programme start="20261130215900 +0300" stop="20261130220500 +0300" channel="BABY TV">
     <title lang="tr">Zeina'nın Dedektiflik Bürosu</title>
@@ -33157,15 +32451,6 @@
   <programme start="20261202235600 +0300" stop="20261203000000 +0300" channel="BABY TV">
     <title lang="tr">Gözlerini Kapat</title>
   </programme>
-  <programme start="20261130204600 +0300" stop="20261130210900 +0300" channel="DA VINCI LEARNING">
-    <title lang="tr">İcatlar Dünyası</title>
-  </programme>
-  <programme start="20261130210900 +0300" stop="20261130212500 +0300" channel="DA VINCI LEARNING">
-    <title lang="tr">Tek Bir Şey</title>
-  </programme>
-  <programme start="20261130212500 +0300" stop="20261130214100 +0300" channel="DA VINCI LEARNING">
-    <title lang="tr">Tek Bir Şey</title>
-  </programme>
   <programme start="20261130214100 +0300" stop="20261130220600 +0300" channel="DA VINCI LEARNING">
     <title lang="tr">Bear Grylls'ın Sunduğu Olağanüstü Olmak</title>
   </programme>
@@ -33822,45 +33107,6 @@
   </programme>
   <programme start="20261202235900 +0300" stop="20261203002400 +0300" channel="DA VINCI LEARNING">
     <title lang="tr">Bear Grylls'ın Sunduğu Olağanüstü Olmak</title>
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130210000 +0000" channel="ext">
-    <title lang="tr">Bitmeyen Beste</title>
-    <desc lang="tr">Hafız bestekâr Amir Ateş ve Feyzullah Çelebi'nin sunum ve icralarıyla hazırlanan program, Türk sanat müziği ve tasavvuf musikisinin seçkin eserlerini ekrana taşıyor.</desc>
-    <category lang="tr">Diğer</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/47/220423488028e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130204500 +0000" stop="20261130210000 +0000" channel="ext">
-    <title lang="tr">Olimpiyat Yıldızları</title>
-    <desc lang="tr">OLİMPİYATLARA KATILMA HAKKI ALMIŞ VE ALMAYA YAKIN SPORCULARIN HAZIRLIKLARI VE GÜNLÜK HAYATLARINI KONU ALIR.</desc>
-    <category lang="tr">Eğitim</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/46/220429996540e87f1bca.jpg" />
-  </programme>
-  <programme start="20261130204500 +0300" stop="20261130220000 +0300" channel="ext">
-    <title lang="tr">Bir Hoş Seda</title>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130214500 +0000" channel="ext">
-    <title lang="tr">Seyir Hâli</title>
-    <desc lang="tr">Yiğit Mahzuni ve Şeyda Karadeniz'in sunduğu program, usta müzisyenlerin canlı performanslarıyla türkülerin özgün ruhunu ekrana taşıyor. Şarkı aralarında yapılan kısa, sakin ve samimi sohbetler ise ezgilerin arkasındaki derin hikâyeleri izleyiciyle buluşturuyor.</desc>
-    <category lang="tr">Müzik</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/39/220419667648e8800bd0.jpg" />
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130211500 +0000" channel="ext">
-    <title lang="tr">Sporcu Günlüğü</title>
-    <desc lang="tr">Sporun farklı branşlarında başarı elde eden ve olimpiyat yolunda emin adımlarla ilerleyen sporcularımızın, yoğun olarak içinde bulundukları antrenman ve kamp koşuşturmacasının yanında, onları özleyen ve bekleyen aile, iş, sosyal ve eğitim hayatları Sporcu Günlüğü'nde...</desc>
-    <category lang="tr">Eğitim</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/34/220426150747e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130211500 +0000" stop="20261130214500 +0000" channel="ext">
-    <title lang="tr">Genç Yetenekler</title>
-    <desc lang="tr">Müziğe ilgi duyan, hayalinde müzik olanve enstrümanlarıyla yol alan Genç Yetenekler...</desc>
-    <category lang="tr">Eğitim</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/2/220426150755e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130214500 +0000" stop="20261130220000 +0000" channel="ext">
-    <title lang="tr">Anadolu Ezgileri</title>
-    <desc lang="tr">Muzaffer Ertürk ve Bora Uymaz'ın sunduğu program, Türk halk müziği ve Türk sanat müziğinin seçkin eserlerini, bu eserlerin arka planındaki hikâyeler ve nostaljik sohbetler eşliğinde TRT Müzik izleyiciyle buluşturuyor.</desc>
-    <category lang="tr">Diğer</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/80/220419667654e8800bd0.jpg" />
   </programme>
   <programme start="20261130214500 +0000" stop="20261130221500 +0000" channel="ext">
     <title lang="tr">Türk Dili Ve Edebiyatı - 9</title>
@@ -34603,12 +33849,6 @@
   <programme start="20261202231500 +0300" stop="20261203000000 +0300" channel="ext">
     <title lang="tr">Seyir Hâli</title>
   </programme>
-  <programme start="20261130190000 +0300" stop="20261130210000 +0300" channel="SSPORT">
-    <title lang="tr">NBA</title>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130220000 +0300" channel="SSPORT">
-    <title lang="tr">3'te 3 NBA</title>
-  </programme>
   <programme start="20261130220000 +0300" stop="20261201010000 +0300" channel="SSPORT">
     <title lang="tr">Sports Unlimited</title>
   </programme>
@@ -34908,38 +34148,6 @@
   </programme>
   <programme start="20261203223000 +0300" stop="20261204004500 +0300" channel="SSPORT 2">
     <title lang="tr">Özetler</title>
-  </programme>
-  <programme start="20261130191100 +0000" stop="20261130205900 +0000" channel="TABII TV">
-    <title lang="tr">Eski Hikaye</title>
-    <desc lang="tr">Murat, Mete'yi yaptıklarının sonuçları konusunda uyarırken Türkan geleceği hakkında mukadder bir karar alır.</desc>
-    <credits>
-      <director>Bahadır İnce</director>
-      <actor>Buğra Gülsoy</actor>
-      <actor>Funda Eryiğit</actor>
-      <actor>Damla Debre</actor>
-      <actor>Tuğçe Kumral</actor>
-    </credits>
-    <category lang="tr">Dizi</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/80/220434758733e8800bd0.jpg" />
-    <country lang="tr">TR</country>
-    <episode-num system="onscreen">S1 E11</episode-num>
-  </programme>
-  <programme start="20261130205900 +0000" stop="20261130214900 +0000" channel="TABII TV">
-    <title lang="tr">Koçum Benim</title>
-    <desc lang="tr">Leyla'nın gelişi İsmail Bey ve Umut'un hayatında bir sarsıntı yaratır. Leyla, Umut ile yakınlaşırken İsmail'i tehdit eder. Can ve Deniz barışır ve birlikte yemeğe çıkarlar. Eski eşi Can'ı rahatsız etmeye ve kızını göstermemeye devam eder.</desc>
-    <credits>
-      <director>Vecihi Ener</director>
-      <director>Serdar Akar</director>
-      <actor>Tarık Akan</actor>
-      <actor>Ebru Cündübeyoğlu</actor>
-      <actor>Zihni Göktay</actor>
-      <actor>Ozan Güven</actor>
-      <actor>Sevil Üstekin</actor>
-    </credits>
-    <category lang="tr">Dizi</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/69/220434758741e8800bd0.jpg" />
-    <country lang="tr">TR</country>
-    <episode-num system="onscreen">S1 E7</episode-num>
   </programme>
   <programme start="20261130214900 +0000" stop="20261130224100 +0000" channel="TABII TV">
     <title lang="tr">Yeditepe İstanbul</title>
@@ -35804,23 +35012,6 @@
     <country lang="tr">TR</country>
     <episode-num system="onscreen">S1 E13</episode-num>
   </programme>
-  <programme start="20261130170000 +0000" stop="20261130211500 +0000" channel="TRT1.HD.tr">
-    <title lang="tr">Evlilik Güzeldir</title>
-    <desc lang="tr">Yarım kalan nikâhın ardından Zeynep, kendine yeni bir hayat kurmak için İzmit'e gider. Onun gidişiyle Bahtiyar evinin alıştığı düzen değişir. Nergis, Aslı, Yasemin ve Bahar, ablalarının yokluğunda evin günlük işlerini kendi aralarında bölüşmeye çalışır. Kardeşler bir yandan Zeynep'in kararına saygı duymaya, bir yandan da onun uzakta oluşuna alışmaya çalışır. Murat, Zeynep'in peşinden İzmit'e gider. İstanbul'dan uzaklaşıp kendi hayatına yeni bir yön vermek isteyen Zeynep, Murat'ın geldiğini öğrenince ne yapacaktır? Bu yolculuk ikisine, aralarında yarım kalanları konuşma fırsatı verecek midir? Ali Rıza için nikâh masasında söylediği hayırın ardından yeni bir dönem başlar. Ali Rıza verdiği karardan pişman mıdır? Çağla'nın dönüşü onun için ne anlama gelecektir?</desc>
-    <credits>
-      <director>Ece Erdek Koçoğlu</director>
-      <actor>İlayda Alişan</actor>
-      <actor>Hande Soral</actor>
-      <actor>Seçkin Özdemir</actor>
-      <actor>Gözde Okur</actor>
-      <actor>Ferit Aktuğ</actor>
-      <actor>Fikret Kuşkan</actor>
-    </credits>
-    <category lang="tr">Dizi</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261129/50/120018013152e8800bd0.jpg" />
-    <country lang="tr">TR</country>
-    <episode-num system="onscreen">S1 E12</episode-num>
-  </programme>
   <programme start="20261130211500 +0000" stop="20261130234000 +0000" channel="TRT1.HD.tr">
     <title lang="tr">Gönül Dağı</title>
     <desc lang="tr">Zaman su gibi akıp geçmiş, Gedelli'de çok şey değişmiştir ancak kasabanın canlılığı, renkleri ve samimi bozkır havası hep aynı kalmıştır Anadolu bozkırındaki kasabada geleneklerini, göreneklerini hiç unutmayan, artık hafızalardan silinmeye başlayan değerlerimizi yaşamlarının felsefesi yapan sıcak, samimi, sevecen insanlar, şükrederek hayata tutunmakta, Gönül Dağı'nın kıyısında gönüllerinden geçtiği gibi yaşamaktadır.\nHayallerinin peşinden koşarak birçok başarılı icada imza atan amcaoğullarının kurduğu TVR Havacılık ve Teknoloji'nin patronu aradan geçen 11 yılın ardından değişmiştir.</desc>
@@ -36680,36 +35871,6 @@
     <category lang="tr">Dizi</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/80/220419862973e8800bd0.jpg" />
     <country lang="tr">TR</country>
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130210000 +0000" channel="CNBC E">
-    <title lang="tr">Şansal Büyüka ile Saha ve Ötesi</title>
-    <desc lang="tr">Şansal Büyüka ile Saha ve Ötesi, futbol dünyasındaki gelişmelerin detaylı şekilde değerlendirildiği bir spor programıdır. Maç analizleri, transfer haberleri ve güncel futbol gündemi deneyimli yorumlarla ekrana taşınır. İzleyicilere saha içi ve saha dışı yorumlar sunulur.</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/83/013643848407e8800bd0.jpg" />
-  </programme>
-  <programme start="20261130200000 +0300" stop="20261130210000 +0300" channel="CNBC E">
-    <title lang="tr">Son Baskı</title>
-    <desc lang="tr">Piyasalar kapandı, dünyada fiyatlama devam ediyor.Avrupa'dan Amerika'ya, Asya'dan küresel emtia piyasalarınaMerkez bankalarından gelen mesajlar, küresel veriler, şirket bilançoları ve jeopolitik gelişmelerDünyada değişen dengeler Türkiye'nin yarını nasıl şekillendirecek?</desc>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261002308034.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130215000 +0000" channel="CNBC E">
-    <title lang="tr">Şansal Büyüka ile Saha ve Ötesi</title>
-    <desc lang="tr">Şansal Büyüka ile Saha ve Ötesi, futbol dünyasındaki gelişmelerin detaylı şekilde değerlendirildiği bir spor programıdır. Maç analizleri, transfer haberleri ve güncel futbol gündemi deneyimli yorumlarla ekrana taşınır. İzleyicilere saha içi ve saha dışı yorumlar sunulur.</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/37/013643848415e8800bd0.jpg" />
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130220000 +0300" channel="CNBC E">
-    <title lang="tr">Strateji Masası</title>
-    <desc lang="tr">Küresel iş dünyasındaki gelişmeler güncel örneklerle inceleniyor; strateji, yönetim ve liderliğe dair fikirlerle gündemdeki konulara ışık tutuluyor.Şirketlerin birleşme, kriz, satın alma politikalarınınyanında ülkelerin sanayi stratejileri ve bunları pazarlama yöntemleri inceleniyor. Şirketlerin Kar/Zarar politilarını uygularken kullandıkları politikalar mercek altına alınıyor.</desc>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261002307616.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
   </programme>
   <programme start="20261130215000 +0000" stop="20261130222000 +0000" channel="CNBC E">
     <title lang="tr">Sinatro</title>
@@ -37982,28 +37143,6 @@
     <category lang="tr">Magazin</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/48/013643862879e8800bd0.jpg" />
   </programme>
-  <programme start="20261130201500 +0000" stop="20261130210000 +0000" channel="3939">
-    <title lang="tr">Kilit Taşı</title>
-    <desc lang="tr">Kilit Taşı programında bu hafta Süleyman Seyfi Öğün ve Ali Günvar, Sultan 2. Abdülhamid’in tahttan indirilmesi sürecini ele alıyor.</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/10/220429427335e8800bd0.jpg" />
-    <episode-num system="onscreen">S1 E46</episode-num>
-  </programme>
-  <programme start="20261130203000 +0300" stop="20261130213000 +0300" channel="3939">
-    <title lang="tr">Göz Hizası</title>
-    <desc lang="tr">Göz Hizası programında bu bölüm, ölümünün yıl dönümünde yönetmen Ahmet Uluçay'ın hayatı ve sineması Erkan Şimşek moderatörlüğünde senarist Ayşe Pay ile konuşuluyor.</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20260824219798.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130220000 +0000" channel="3939">
-    <title lang="tr">Göz Hizası</title>
-    <desc lang="tr">Gündemde var olan veya TRT 2 olarak gündeme getirilmek istenilen konular, bir moderatör yönetiminde alanında yetkin isimlerle masaya yatırılıyor.</desc>
-    <category lang="tr">Kültür &amp; Sanat</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/42/220423547660e87f6bcc.jpg" />
-  </programme>
   <programme start="20261130213000 +0300" stop="20261130231500 +0300" channel="3939">
     <title lang="tr">Karpuz Kabuğundan Gemiler Yapmak</title>
     <desc lang="tr">Biri karpuzcunun, diğeri berberin yanında çırak olarak çalışan iki çocuğun köylerinde film oynatmak için verdiği mücadelenin hikayesi anlatılıyor.</desc>
@@ -38679,12 +37818,6 @@
     <rating system="TR">
       <value>0+</value>
     </rating>
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130220000 +0000" channel="24">
-    <title lang="tr">Moderatör Gece</title>
-    <desc lang="tr">Günden geceye öne çıkan gelişmeler ve kritik haber başlıkları, uzman konuklar ve deneyimli yorumcuların değerlendirmeleriyle inceleniyor. Program, olayların perde arkasını ve detaylarını izleyiciye aktararak gündemi kapsamlı şekilde sunuyor.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/62/000525311853e8805bd2.jpg" />
   </programme>
   <programme start="20261130204500 +0300" stop="20261130230000 +0300" channel="24">
     <title lang="tr">Masada Ne Var</title>
@@ -39447,12 +38580,6 @@
     <category lang="tr">Haber</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/27/013531619839e87f6bcc.jpg" />
   </programme>
-  <programme start="20261130170000 +0000" stop="20261130210000 +0000" channel="HABER GLOBAL">
-    <title lang="tr">Neden?</title>
-    <desc lang="tr">Günün öne çıkan haberlerini ve gelişmelerini izleyiciye aktarıyor. Program, deneyimli televizyon habercileri ve alanında uzman konuklarla gündemi değerlendiriyor. Sıcak gelişmeler, satır aralarındaki mesajlar ve gündemi belirleyen isimler, kapsamlı analizlerle tartışılıyor.</desc>
-    <category lang="tr">Politika</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/30/150518196423e87fbbce.jpg" />
-  </programme>
   <programme start="20261130200000 +0300" stop="20261201000000 +0300" channel="HABER GLOBAL">
     <title lang="tr">Neden?</title>
     <desc lang="tr">Türkiye, siyasetin, ekonominin, dış politikanın, toplumsal gerilimlerin ve sosyal dönüşümlerin etkisi altında... Peki Türkiye'yi değiştiren bu gelişmeler neden yaşanıyor?Salih Nayman, uzman konukları ile güncel tartışmaları masaya yatırıyor.</desc>
@@ -40086,12 +39213,6 @@
     <category lang="tr">Haber</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/5/000521230518e8805bd2.jpg" />
   </programme>
-  <programme start="20261130183000 +0000" stop="20261130210000 +0000" channel="BenguturkTV.tr">
-    <title lang="tr">Türkiye'nin Gündemi</title>
-    <desc lang="tr">Gün içinde yaşanan önemli gelişmeler ve dikkat çeken başlıklar bu programda ele alınıyor. Türkiye ve dünya gündemine yön veren olaylar, sade ve anlaşılır bir dille izleyiciye aktarılıyor. Öne çıkan konuların arka planı değerlendirilirken, günün nabzı doğru ve dengeli bir içerikle tutuluyor.</desc>
-    <category lang="tr">Magazin</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/86/000521022347e8800bd0.jpg" />
-  </programme>
   <programme start="20261130210000 +0000" stop="20261201050000 +0000" channel="BenguturkTV.tr">
     <title lang="tr">Gece Haberleri</title>
     <desc lang="tr">Gece Haberleri, gün boyunca yaşanan gelişmeleri ve gündemi belirleyen başlıkları gece kuşağında izleyiciye sunan bir haber bültenidir. Programda iç ve dış gündemde öne çıkan olaylar, son dakika gelişmeleri ve dikkat çeken haberler derli toplu ve anlaşılır bir özetle ekrana taşınır.</desc>
@@ -40332,12 +39453,6 @@
     <category lang="tr">Spor</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/14/000525393298e8805bd2.jpg" />
   </programme>
-  <programme start="20261130200000 +0000" stop="20261130220000 +0000" channel="KRT TV">
-    <title lang="tr">Gece Haberleri</title>
-    <desc lang="tr">Türkiye ve dünyadan gün boyunca yaşanan gelişmeler, gecenin öne çıkan haberleriyle birlikte ele alınıyor. Son dakika gelişmeleri, siyaset, ekonomi, toplum ve gündem başlıkları aktarılırken, günün önemli olaylarının ayrıntıları da değerlendiriliyor. Gündemi şekillendiren gelişmeler ve günün öne çıkan haberleri izleyiciyle buluşuyor.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/62/140521404652e87f6bcc.jpg" />
-  </programme>
   <programme start="20261130220000 +0000" stop="20261201003000 +0000" channel="KRT TV">
     <title lang="tr">Eksen</title>
     <desc lang="tr">Gündemin öne çıkan başlıkları ve güncel gelişmeler farklı yönleriyle ele alınıyor. Siyaset, ekonomi, toplum ve günlük yaşamı ilgilendiren konular değerlendirilirken, yaşanan gelişmelerin arka planı ve olası etkileri anlaşılır bir dille izleyiciye aktarılıyor.</desc>
@@ -40523,48 +39638,6 @@
     <desc lang="tr">Panorama programında siyaset, ekonomi, dünya ve yaşam gündemindeki önemli gelişmeler analiz ediliyor. Uzman konuklar ve yorumlarla öne çıkan başlıklar farklı yönleriyle ele alınıyor.</desc>
     <category lang="tr">Magazin</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/19/000519504398e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130205400 +0000" stop="20261130205600 +0000" channel="tv.5">
-    <title lang="tr">Sponsor</title>
-    <desc lang="tr">Toplumun bilinçlenmesine katkı sağlamak amacıyla hazırlanan sponsor ve kamu spotları ekrana geliyor. Sağlık, çevre, eğitim ve sosyal sorumluluk gibi alanlarda farkındalık yaratan içerikler, izleyicilere hem bilgilendirici hem de düşündürücü mesajlar sunuyor.</desc>
-    <category lang="tr">Magazin</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/15/110755489867e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130205600 +0000" stop="20261130205700 +0000" channel="tv.5">
-    <title lang="tr">Namaz Vakti</title>
-    <desc lang="tr">Namaz Vakti, ibadet vakitlerine odaklanan ve dini içerikleri izleyiciyle buluşturan bir yayın formatıdır. Günlük namaz vakitleri, bilgilendirici içerikler ve manevi hatırlatmalar üzerinden hazırlanarak izleyiciye düzenli ve rehber niteliğinde bir içerik sunar.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/77/110755489875e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130205700 +0000" stop="20261130210000 +0000" channel="tv.5">
-    <title lang="tr">Esma-ül Hüsna</title>
-    <desc lang="tr">Esma-ül Hüsna, Allah'ın 99 güzel ismini anlamları, tecellileri ve insan hayatına yansımalarıyla birlikte ele alır. Her bölümde isimlerin Kur'an'daki bağlamı ve manevi hikmeti anlatılarak izleyicilere huzur veren bir atmosfer sunulur.</desc>
-    <category lang="tr">Magazin</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/64/110755490883e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130215000 +0000" channel="tv.5">
-    <title lang="tr">Ana Haber</title>
-    <desc lang="tr">"Ana Haber", günün en önemli gelişmelerini tarafsız, güvenilir ve hızlı bir şekilde izleyicilere aktaran kapsamlı bir haber bültenidir. Türkiye ve dünyadan sıcak gelişmeler, uzman yorumları ve canlı bağlantılarla ekrana gelir.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/72/110755490891e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130215000 +0000" stop="20261130215400 +0000" channel="tv.5">
-    <title lang="tr">Sponsor - Kamu Spotu</title>
-    <desc lang="tr">Toplumun bilinçlenmesine katkı sağlamak amacıyla hazırlanan sponsor ve kamu spotları ekrana geliyor. Sağlık, çevre, eğitim ve sosyal sorumluluk gibi alanlarda farkındalık yaratan içerikler, izleyicilere hem bilgilendirici hem de düşündürücü mesajlar sunuyor.</desc>
-    <category lang="tr">Magazin</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/57/110755490899e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130215400 +0000" stop="20261130215700 +0000" channel="tv.5">
-    <title lang="tr">Hava-Yol-Para Durumu</title>
-    <desc lang="tr">"Hava-Yol-Para Durumu", günün hava koşullarını, yol ve trafik bilgisini, ekonomi ve piyasalardaki son durumu tek çatı altında sunan pratik bir bilgilendirme programıdır. Günlük yaşamın akışını etkileyen tüm veriler hızlı ve anlaşılır bir şekilde izleyiciye aktarılır.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/97/110755490907e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130215700 +0000" stop="20261130215800 +0000" channel="tv.5">
-    <title lang="tr">Ekonomi Terimleri</title>
-    <desc lang="tr">Ekonomi Terimleri, enflasyondan faiz oranlarına, bütçe açığından piyasa dinamiklerine kadar temel ekonomik kavramları herkesin kolayca anlayabileceği şekilde ele alır. Program, ekonomiyi yakından takip etmek isteyenler için pratik ve öğretici bir rehber sunar.</desc>
-    <category lang="tr">Magazin</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/37/110755491915e87ecbc8.jpg" />
   </programme>
   <programme start="20261130215800 +0000" stop="20261130223800 +0000" channel="tv.5">
     <title lang="tr">Ana Haber</title>
@@ -42708,50 +41781,6 @@
     <category lang="tr">Magazin</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/67/000609505766e8805bd2.jpg" />
   </programme>
-  <programme start="20261130200000 +0000" stop="20261130210000 +0000" channel="HT SPOR">
-    <title lang="tr">Dakika 90</title>
-    <desc lang="tr">Süper Lig'in nabzı HT Spor'da tutuluyor. Hamza Hamzaoğlu, Gürcan Bilgiç, Yalçın Ayhan, Mehmet Yılmaz 4 büyüklerin maçlarının öncesinde teknik direktörlerin planlarını masaya yatırıyor.</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/46/220437623517e87fbbce.jpg" />
-  </programme>
-  <programme start="20261130205000 +0300" stop="20261130205500 +0300" channel="HT SPOR">
-    <title lang="tr">Hava Durumu</title>
-    <desc lang="tr">Günün hava durumu bilgisi ekranlara getiriliyor.</desc>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20211018149580.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130205500 +0300" stop="20261130214500 +0300" channel="HT SPOR">
-    <title lang="tr">Ht Skor</title>
-    <desc lang="tr">Hafta sonları HT Skor ile dopdolu... Türkiye ve Dünyada hangi spor organizasyonu varsa bu programda...</desc>
-    <category lang="tr">Spor Programı</category>
-    <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20241114586321.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130215500 +0000" channel="HT SPOR">
-    <title lang="tr">Dakika 90</title>
-    <desc lang="tr">Süper Lig'in nabzı HT Spor'da tutuluyor. Hamza Hamzaoğlu, Gürcan Bilgiç, Yalçın Ayhan, Mehmet Yılmaz 4 büyüklerin maçlarının öncesinde teknik direktörlerin planlarını masaya yatırıyor.</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/31/220437623525e87fbbce.jpg" />
-  </programme>
-  <programme start="20261130214500 +0300" stop="20261130220000 +0300" channel="HT SPOR">
-    <title lang="tr">Devre Arası</title>
-    <category lang="tr">Spor Programı</category>
-    <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20261123387506.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130215500 +0000" stop="20261130220000 +0000" channel="HT SPOR">
-    <title lang="tr">Hava Durumu</title>
-    <desc lang="tr">Günün hava durumu bilgisi ekranlara getiriliyor.</desc>
-    <category lang="tr">Hava Durumu</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/46/220437623533e87fbbce.jpg" />
-  </programme>
   <programme start="20261130220000 +0000" stop="20261130235500 +0000" channel="HT SPOR">
     <title lang="tr">Dakika 90</title>
     <desc lang="tr">Süper Lig'in nabzı HT Spor'da tutuluyor. Hamza Hamzaoğlu, Gürcan Bilgiç, Yalçın Ayhan, Mehmet Yılmaz 4 büyüklerin maçlarının öncesinde teknik direktörlerin planlarını masaya yatırıyor.</desc>
@@ -44248,12 +43277,6 @@
     <category lang="tr">Hava Durumu</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/15/220427532697e8800bd0.jpg" />
   </programme>
-  <programme start="20261130200000 +0000" stop="20261130220000 +0000" channel="S SPORT">
-    <title lang="tr">Espanyol - Getafe</title>
-    <desc lang="tr">İspanya Laliga 14. Hafta Maçı.</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/17/160017153178e87ecbc8.webp" />
-  </programme>
   <programme start="20261130220000 +0000" stop="20261201000000 +0000" channel="S SPORT">
     <title lang="tr">Fransa - İsveç</title>
     <desc lang="tr">Uefa Uluslar Ligi.</desc>
@@ -44276,12 +43299,6 @@
     <title lang="tr">Probull Riders</title>
     <category lang="tr">Spor</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/69/220418107785e87f1bca.jpg" />
-  </programme>
-  <programme start="20261130194500 +0000" stop="20261130220000 +0000" channel="S SPORT 2">
-    <title lang="tr">Cagliari - AC Milan</title>
-    <desc lang="tr">İtalya Serie A.</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/24/220416102066e8805bd2.webp" />
   </programme>
   <programme start="20261130220000 +0000" stop="20261201000000 +0000" channel="S SPORT 2">
     <title lang="tr">Euroleague</title>
@@ -44306,44 +43323,6 @@
     <desc lang="tr">Geniş Özetler.</desc>
     <category lang="tr">Spor</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/3/160016435073e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130210000 +0000" channel="Dummy">
-    <title lang="tr">Truthseekers: Greatest Mysterıes</title>
-    <category lang="tr">Belgesel</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/10/220424651951e8800bd0.jpg" />
-    <episode-num system="onscreen">S1 E7</episode-num>
-  </programme>
-  <programme start="20261130203000 +0300" stop="20261130210000 +0300" channel="Dummy">
-    <title lang="tr">Nasreddin Hoca</title>
-    <desc lang="tr">Nasreddin Hoca belgeseli Tarih TV'de!</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://itv224234.tmp.tivibu.com.tr:6430/images/prevueposter/20261113373360.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130213000 +0000" channel="Dummy">
-    <title lang="tr">Tıp Tarihi: Testereden Neştere</title>
-    <desc lang="tr">Denemeler ve hatalarla şekillenen tıbbın evriminin izini sürerek tıbbi tedavilerin tarihinde yolculuk yapın. Her bölüm diş hekimliği, görme düzeltme, nöroloji, ortopedi ve kadın sağlığı gibi alanları inceliyor. Dizi, hasta hikayeleri ve uzman görüşleri aracılığıyla bireylerin direncini ve modern sağlık hizmetlerinde inovasyonun önemli rolünü vurguluyor.</desc>
-    <category lang="tr">Belgesel</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/51/220420487092e8805bd2.jpg" />
-    <episode-num system="onscreen">S1 E1</episode-num>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130220000 +0300" channel="Dummy">
-    <title lang="tr">Devrimler Çağı</title>
-    <desc lang="tr">Modern dünyanın temelleri nerede, nasıl atıldı? 19.  yüzyılın çalkantılı atmosferi; Fransız İhtilali'nin yaydığı fikir dalgaları, Sanayi Devrimi'nin dönüştürdüğü toplumlar ve Osmanlı'da başlayan reform hareketleri. . . . Başak Koç soruyor; 26.  Genelkurmay Başkanı İlker Başbuğ, imparatorlukları yıkan, rejimleri değiştiren ve bugünkü dünyayı şekillendiren kırılma anlarını analiz ediyor.</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://itv224234.tmp.tivibu.com.tr:6430/images/prevueposter/20261001304608.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130213000 +0000" stop="20261130220000 +0000" channel="Dummy">
-    <title lang="tr">Nasreddin Hoca</title>
-    <desc lang="tr">Nasreddin Hoca belgeseli Tarih TV'de!</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261125/63/220420487100e8805bd2.jpg" />
-    <episode-num system="onscreen">S1 E3</episode-num>
   </programme>
   <programme start="20261130220000 +0000" stop="20261130230000 +0000" channel="Dummy">
     <title lang="tr">Devrimler Çağı</title>
@@ -45014,12 +43993,6 @@
     <category lang="tr">Belgesel</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/90/220424485156e87fbbce.jpg" />
   </programme>
-  <programme start="20261130170000 +0000" stop="20261130220000 +0000" channel="dream türk">
-    <title lang="tr">Dream Türk En İyiler</title>
-    <desc lang="tr">Dream Türk En İyiler, listelerde zirveye çıkan, dönemine damga vuran ve dinleyicilerin favorisi olan şarkıları bir araya getiriyor. Türkçe popun en güçlü isimleri ve unutulmaz hit parçalar, klipleriyle ekrana gelirken, müzikseverlere nostalji ve güncel ritmi bir arada sunan keyifli bir müzik deneyimi yaşatıyor.</desc>
-    <category lang="tr">Eğlence</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/89/000520407509e8805bd2.jpg" />
-  </programme>
   <programme start="20261130220000 +0000" stop="20261201040000 +0000" channel="dream türk">
     <title lang="tr">Dream Türk En İyiler</title>
     <desc lang="tr">Dream Türk En İyiler, listelerde zirveye çıkan, dönemine damga vuran ve dinleyicilerin favorisi olan şarkıları bir araya getiriyor. Türkçe popun en güçlü isimleri ve unutulmaz hit parçalar, klipleriyle ekrana gelirken, müzikseverlere nostalji ve güncel ritmi bir arada sunan keyifli bir müzik deneyimi yaşatıyor.</desc>
@@ -45600,23 +44573,6 @@
     <category lang="tr">Eğlence</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/28/220423853538e87f1bca.jpg" />
   </programme>
-  <programme start="20261130193000 +0000" stop="20261130210000 +0000" channel="Bi Kanal">
-    <title lang="tr">Dune Gezegeni</title>
-    <desc lang="tr">Bir çöl gezegeninde mahsur kalmış bir üssü kurtarma görevine çıkan bir mürettebat, gezegenin en büyük yırtıcıları olan dev kum solucanları tarafından avlanıp saldırıya uğrayınca ölümcül bir hal alır.</desc>
-    <credits>
-      <director>Glenn Campbell</director>
-      <director>Tammy Klein</director>
-      <actor>Sean Young</actor>
-      <actor>Emily Killian</actor>
-      <actor>Anna Telfer</actor>
-    </credits>
-    <category lang="tr">Film</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261128/31/220423056363e87f6bcc.jpg" />
-    <country lang="tr">US</country>
-    <rating>
-      <value>VH</value>
-    </rating>
-  </programme>
   <programme start="20261130210000 +0000" stop="20261130223000 +0000" channel="Bi Kanal">
     <title lang="tr">Android Polis</title>
     <desc lang="tr">2045 yılında bir L.A.P.D. dedektifi ve yeni Android ortağı, bilinmeyen bir hastalıkla boğuşan şehrin yasak bölümü olan Zone'a girer. İkili birlikte herkesin hasta olmasının nedenini keşfeder ve hastalığı durdurmaya çalışırlar.</desc>
@@ -45858,24 +44814,6 @@
     <rating>
       <value>VH</value>
     </rating>
-  </programme>
-  <programme start="20261130205000 +0000" stop="20261130210000 +0000" channel="TRT arabı">
-    <title lang="tr">Doc - Melaffat</title>
-    <desc lang="tr">A TRT Arabi special report examining Germany's freedom rhetoric versus its crackdown on Palestine protests through on-site footage and interviews.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/72/220427938501e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130213000 +0000" channel="TRT arabı">
-    <title lang="tr">News</title>
-    <desc lang="tr">TRT Arabi not only brings you the latest from around the globe as it happens but goes deep and beyond to reveal the truth.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/0/220427939509e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130213000 +0000" stop="20261130220000 +0000" channel="TRT arabı">
-    <title lang="tr">Tafaul</title>
-    <desc lang="tr">Current affairs programme focusing on social media trends, hashtags and topics.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261124/78/220427939517e87ecbc8.jpg" />
   </programme>
   <programme start="20261130220000 +0000" stop="20261130223000 +0000" channel="TRT arabı">
     <title lang="tr">News</title>
@@ -46645,17 +45583,6 @@
     <category lang="tr">Haber</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261127/45/220428603657e87fbbce.jpg" />
   </programme>
-  <programme start="20261130200000 +0000" stop="20261130210000 +0000" channel="SEMERKAND">
-    <title lang="tr">Son İnci</title>
-    <category lang="tr">Magazin</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/47/000527514285e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130213000 +0000" channel="SEMERKAND">
-    <title lang="tr">İlim Dersleri - Tecvid</title>
-    <desc lang="tr">Taha Kurt hocamız, yanındaki pano aracılığıyla Elifba'yı en başından öğretecek; harfleri tanıtacak, mahreç ve tecvid kurallarını halkın anlayacağı şekilde aktaracak. Program, Kur'an harflerinden başlayıp Kur'an-ı Kerim'e geçişle tamamlanacak ve namaz sureleri ile duaların talimleri yapılacaktır.</desc>
-    <category lang="tr">Magazin</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/5/000527515293e87ecbc8.jpg" />
-  </programme>
   <programme start="20261130213000 +0000" stop="20261130223000 +0000" channel="SEMERKAND">
     <title lang="tr">Güzergâh</title>
     <desc lang="tr">Güzergâh, Türkiye'nin şehirlerini, köylerini ve doğal güzelliklerini ekrana taşıyan bir gezi-kültür programıdır. Tarihi yapılar, yöresel lezzetler ve halk kültürü, izleyiciye sıcak ve samimi bir anlatımla sunulur. Her durakta bölgenin unutulmuş değerleri ve özgün hikâyeleri de gün yüzüne çıkar.</desc>
@@ -47190,18 +46117,6 @@
     <category lang="tr">Diğer</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/26/000518912017e87ecbc8.jpg" />
   </programme>
-  <programme start="20261130200000 +0000" stop="20261130210000 +0000" channel="CIFTCI TV">
-    <title lang="tr">Yörük Obaları</title>
-    <desc lang="tr">Yörük obalarında sürdürülen geleneksel yaşam yakından inceleniyor. Programda göçebe kültürünün izleri, hayvancılık faaliyetleri, günlük işler ve doğayla kurulan güçlü bağ ele alınıyor. Yörüklerin yaşam biçimleri, üretim alışkanlıkları ve kuşaktan kuşağa aktarılan gelenekleri, doğal görüntüler eşliğinde izleyiciyle buluşuyor.</desc>
-    <category lang="tr">Magazin</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/62/000526323097e87f1bca.jpg" />
-  </programme>
-  <programme start="20261130210000 +0000" stop="20261130220000 +0000" channel="CIFTCI TV">
-    <title lang="tr">Çiftçiden Haber</title>
-    <desc lang="tr">Tarım ve hayvancılık sektöründen güncel gelişmeler, üreticilerin gündemi ve sahada yaşanan önemli olaylar aktarılıyor. Programda üreticileri ilgilendiren haberler, sektördeki yenilikler, üretim süreçlerindeki gelişmeler ve güncel konular ele alınıyor. Çiftçilerin gündemine dair bilgiler anlaşılır ve akıcı bir anlatımla izleyiciyle buluşuyor.</desc>
-    <category lang="tr">Haber</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/48/000526324105e87f1bca.jpg" />
-  </programme>
   <programme start="20261130220000 +0000" stop="20261130230000 +0000" channel="CIFTCI TV">
     <title lang="tr">Çiftçiden Haber</title>
     <desc lang="tr">Tarım ve hayvancılık sektöründen güncel gelişmeler, üreticilerin gündemi ve sahada yaşanan önemli olaylar aktarılıyor. Programda üreticileri ilgilendiren haberler, sektördeki yenilikler, üretim süreçlerindeki gelişmeler ve güncel konular ele alınıyor. Çiftçilerin gündemine dair bilgiler anlaşılır ve akıcı bir anlatımla izleyiciyle buluşuyor.</desc>
@@ -47646,12 +46561,6 @@
     <category lang="tr">Magazin</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/8/000527273348e87f1bca.jpg" />
   </programme>
-  <programme start="20261130200000 +0000" stop="20261130210000 +0000" channel="kanal 23">
-    <title lang="tr">Gece Görüşü</title>
-    <desc lang="tr">Günün öne çıkan gelişmeleri, gündemde yer alan önemli başlıklar ve merak edilen konular farklı bakış açılarıyla değerlendiriliyor. Gün boyunca yaşanan gelişmelerin öne çıkan detayları, dikkat çeken yorumlar ve gündemin çeşitli başlıkları, akıcı ve anlaşılır bir sohbet eşliğinde izleyiciyle buluşuyor.</desc>
-    <category lang="tr">Magazin</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/75/000523782741e8805bd2.jpg" />
-  </programme>
   <programme start="20261130210000 +0000" stop="20261201050000 +0000" channel="kanal 23">
     <title lang="tr">Gece Görüşü</title>
     <desc lang="tr">Günün öne çıkan gelişmeleri, gündemde yer alan önemli başlıklar ve merak edilen konular farklı bakış açılarıyla değerlendiriliyor. Gün boyunca yaşanan gelişmelerin öne çıkan detayları, dikkat çeken yorumlar ve gündemin çeşitli başlıkları, akıcı ve anlaşılır bir sohbet eşliğinde izleyiciyle buluşuyor.</desc>
@@ -47960,12 +46869,6 @@
     <desc lang="tr">Günün öne çıkan gelişmeleri, gündemde yer alan önemli başlıklar ve merak edilen konular farklı bakış açılarıyla değerlendiriliyor. Gün boyunca yaşanan gelişmelerin öne çıkan detayları, dikkat çeken yorumlar ve gündemin çeşitli başlıkları, akıcı ve anlaşılır bir sohbet eşliğinde izleyiciyle buluşuyor.</desc>
     <category lang="tr">Magazin</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/2/000523428844e87f1bca.jpg" />
-  </programme>
-  <programme start="20261130200000 +0000" stop="20261130210000 +0000" channel="kanal 26">
-    <title lang="tr">Belgesel</title>
-    <desc lang="tr">Gerçek olayları ve ilham veren hikâyeleri merkeze alan bu belgesel, doğadan insana, tarihten bilime uzanan konuları sade ve etkileyici bir anlatımla ele alır. Uzman görüşleri ve çarpıcı görsellerle izleyici, dünyayı farklı açılardan tanıma ve derinlemesine keşfetme fırsatı bulur.</desc>
-    <category lang="tr">Belgesel</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/2/000522060645e87ecbc8.jpg" />
   </programme>
   <programme start="20261130210000 +0000" stop="20261201043000 +0000" channel="kanal 26">
     <title lang="tr">Gece Haberleri</title>
@@ -48567,11 +47470,6 @@
     <category lang="tr">Haber</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/55/000524027315e87fbbce.jpg" />
   </programme>
-  <programme start="20261130150000 +0000" stop="20261130210000 +0000" channel="KIBRIS TV">
-    <title lang="tr">Kibris TV</title>
-    <category lang="tr">Diğer</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/63/000516609211e87f6bcc.jpg" />
-  </programme>
   <programme start="20261130210000 +0000" stop="20261201030000 +0000" channel="KIBRIS TV">
     <title lang="tr">Kibris TV</title>
     <category lang="tr">Diğer</category>
@@ -48636,11 +47534,6 @@
     <title lang="tr">Kibris TV</title>
     <category lang="tr">Diğer</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/48/000517297833e87ecbc8.jpg" />
-  </programme>
-  <programme start="20261130150000 +0000" stop="20261130210000 +0000" channel="KANAL T">
-    <title lang="tr">Kanal T</title>
-    <category lang="tr">Diğer</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/23/000516841243e87f6bcc.jpg" />
   </programme>
   <programme start="20261130210000 +0000" stop="20261201030000 +0000" channel="KANAL T">
     <title lang="tr">Kanal T</title>
@@ -48964,15 +47857,6 @@
     <desc lang="tr">Türkiye ve dünya Gündemini şekillendiren gelişmelerin perde arkası, nedenleri ve sonuçları tüm yönleriyle mercek altına alınıyor.</desc>
     <category lang="tr">Aktüalite</category>
     <icon src="https://itv224234.tmp.tivibu.com.tr:6430/images/prevueposter/20261114374673.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130193000 +0300" stop="20261130211500 +0300" channel="TV2.tr">
-    <title lang="tr">Kelime Oyunu</title>
-    <desc lang="tr">İbrahim Selim'in sunduğu sevilen yarışma programı Kelime Oyunu ekrana geliyor. Hafta içi her gün yeni bölümleri ile ekrana gelen programın bu bölümünde, Yunus Emre Ergen, Hülya Gönen, Oğuzhan Yıldız, Ümit Demir, İbrahim Özdamar yarışıyor.</desc>
-    <category lang="tr">Eğlence</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20260907906795.jpg" />
     <rating system="TR">
       <value>0+</value>
     </rating>
@@ -49589,15 +48473,6 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130200000 +0300" stop="20261130220000 +0300" channel="3819">
-    <title lang="tr">Adını Anmayacağım</title>
-    <desc lang="tr">Gül kariyerinin zirvesindeyken aşık olur ve her şeyi bırakıp yakışıklı subay Engin'le evlenir. Artık evinin kadını olan Gül, Engin'in Kore Savaşı'na katılmasıyla zor zamanlar geçirir. Hamile kalan kadın, Engin'in savaşta şehit olduğu haberini alınca adeta hayata küser. Kendini alkole veren kadın adım adım eski hayatına döner.</desc>
-    <category lang="tr">Film</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20260810210783.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
   <programme start="20261130220000 +0300" stop="20261130234500 +0300" channel="3819">
     <title lang="tr">Mücevher Hırsızları</title>
     <desc lang="tr">Kanuni Sultan Süleyman zamanından kalan değerli mücevher günümüzdeki sahiplerince satışa çıkarılır.  Mücevher Londra'dan İstanbul'a gemi ile getirilecektir.  Yasemin ve babası Sincap Robert'ten oluşan 'Sincap Çetesi' de aynı gemidedir. Çete üyeleri değerli mücevherleri çalıp, iade etmekte ve sigorta primini almaktadır.  Aynı gemide bulunan Murat adlı başka bir hırsız da bu mücevherin peşindedir.  Yasemin ve babası mücevheri çalar.</desc>
@@ -50048,23 +48923,6 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130200000 +0300" stop="20261130220000 +0300" channel="TV 5">
-    <title lang="tr">Buluşma Noktası</title>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261012322562.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130200000 +0300" stop="20261130220000 +0300" channel="SÖZCÜ TV">
-    <title lang="tr">Haber Bülteni</title>
-    <desc lang="tr">Gün boyunca yaşanan gelişmelerin S Raporu alınıyor.</desc>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20260905234590.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
   <programme start="20261130220000 +0300" stop="20261201000000 +0300" channel="SÖZCÜ TV">
     <title lang="tr">Haber Bülteni</title>
     <desc lang="tr">Gün boyunca yaşanan gelişmelerin S Raporu alınıyor.</desc>
@@ -50398,15 +49256,6 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130190000 +0300" stop="20261130210000 +0300" channel="TİVİBU.spor.1">
-    <title lang="tr">Shakhtar - Bukkovyna</title>
-    <desc lang="tr">Ukrayna Premier Ligi 2026-27 Sezonu 14. Hafta Karşılaşması.</desc>
-    <category lang="tr">Spor Programı</category>
-    <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20261124389772.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
   <programme start="20261130210000 +0300" stop="20261130224500 +0300" channel="TİVİBU.spor.1">
     <title lang="tr">Aliağa Futbol - GMG Kastamonuspor</title>
     <desc lang="tr">Nesine 2. Lig 26-27 Sezonu Beyaz Grup 14. Hafta Karşılaşması.</desc>
@@ -50461,38 +49310,11 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130200000 +0300" stop="20261130220000 +0300" channel="TİVİBU.spor.4">
-    <title lang="tr">Tivibu Spor Tanıtım</title>
-    <desc lang="tr">Tivibu Spor Tanıtım.</desc>
-    <category lang="tr">Spor Programı</category>
-    <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20261124388489.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
   <programme start="20261130220000 +0300" stop="20261201000000 +0300" channel="TİVİBU.spor.4">
     <title lang="tr">Tivibu Spor Tanıtım</title>
     <desc lang="tr">Tivibu Spor Tanıtım.</desc>
     <category lang="tr">Spor Programı</category>
     <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20261124388751.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130201500 +0300" stop="20261130210000 +0300" channel="TİVİBU.spor">
-    <title lang="tr">Orta Nokta</title>
-    <desc lang="tr">Trendyol Süper Lig'de haftanın karşılaşmaları Orta Nokta programında değerlendiriliyor.</desc>
-    <category lang="tr">Spor Programı</category>
-    <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20261124387772.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130215000 +0300" channel="TİVİBU.spor">
-    <title lang="tr">Maç Anı</title>
-    <desc lang="tr">Trendyol Süper Lig'de oynanan maçların canlı analizi bu programda yapılıyor.</desc>
-    <category lang="tr">Spor Programı</category>
-    <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20261124388986.jpg" />
     <rating system="TR">
       <value>0+</value>
     </rating>
@@ -51024,60 +49846,6 @@
     <desc lang="tr">Günün öne çıkan spor haberleri değerlendiriliyor.</desc>
     <category lang="tr">Spor Programı</category>
     <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20261127394581.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130203000 +0300" stop="20261130205500 +0300" channel="Trt Genç">
-    <title lang="tr">Gökyüzü Maceraları</title>
-    <desc lang="tr">Yer çekimine meydan okuyor, gökyüzünde süzülüyoruz! Yelkenkanat, yamaç paraşütü, microlight ve sıcak hava balonları gibi hava sporlarını sporcuların gözünden keşfediyoruz. Yelkenkanat pilotu Muhammed Emin Öner'le havacılığın heyecan dolu dünyasına adım at. Merak, cesaret ve heyecanını yanına al!</desc>
-    <category lang="tr">Spor</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261012323149.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130205500 +0300" stop="20261130210000 +0300" channel="Trt Genç">
-    <title lang="tr">Hikayesi Var</title>
-    <desc lang="tr">Her gün farkında olmadan kullandığımız nesneler, hayatımıza eşlik eden teknolojiler... Peki ya onların ardındaki görünmeyen hikâyeler? Sıra dışı hikâyelerin ardındaki isimler? Keşfet, öğren ve ilham al!</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261126394095.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130210000 +0300" stop="20261130212000 +0300" channel="Trt Genç">
-    <title lang="tr">Her Şeyin Bilimi</title>
-    <desc lang="tr">Bilim bizi şaşırtmaya devam ediyor! Çevremizde gördüğümüz basit olaylar, hayattan ilham alan sorular, çözülmeyi bekleyen sorunlar... Özgür ve Damla merakın peşine düşüyor; şaşırtıcı keşifler ve eğlenceli deneylerle her şeyin bilimini arıyor. Sıradan her şey bilimin ışığında sıra dışı oluyor!</desc>
-    <category lang="tr">Diğer</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261012323149.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130212000 +0300" stop="20261130213500 +0300" channel="Trt Genç">
-    <title lang="tr">Beynin Gizli Şifreleri</title>
-    <desc lang="tr">Beyin, çok yönlü bir dahi! Duygulardan kararlara, hafızadan hareket kabiliyetine kadar pek işlevi yöneten beyin, bilim dünyasının en büyük gizemlerinden. Peki, beynin gizemli patikalarında eğlenceli bir yolculuğa çıkmaya ne dersin? Haydi, Bartu Zeytinci'yle beynin şifrelerini çözelim!</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261012323149.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130213500 +0300" stop="20261130214000 +0300" channel="Trt Genç">
-    <title lang="tr">Trt Genç Şehirde</title>
-    <desc lang="tr">TRT Genç şehir şehir geziyor! Sokaklar sanatla buluşuyor! Gençler fırçaları ellerine alıyor, şehrin simgeleri gençlerin hayal gücüyle renkleniyor. TRT Genç logosu duvarlarda, gençliğin enerjisi her yerde!</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261117378458.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130214000 +0300" stop="20261130214500 +0300" channel="Trt Genç">
-    <title lang="tr">Dijital Dünya Citizen Code</title>
-    <desc lang="tr">Yerimizden kalkmadan Mars'a nasıl gideriz, kedim kaç pikselden oluşuyor, büyük veri insanı şişmanlatır mı, buzdolabımla sohbet edebilir miyim, bir uydu tarafından takip ediliyor muyum gibi komik ve ilginç sorular eşliğinde dijital teknolojinin uçsuz bucaksız dünyasını keyifli bir şekilde izleyiciyle buluşuyor.</desc>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261105359762.jpg" />
     <rating system="TR">
       <value>0+</value>
     </rating>
@@ -52081,28 +50849,11 @@
       <value>0+</value>
     </rating>
   </programme>
-  <programme start="20261130200000 +0300" stop="20261130220000 +0300" channel="Tivi 6.tr">
-    <title lang="tr">Sözün Hakkı</title>
-    <desc lang="tr">TACİRE BAKTAŞ İLE SÖZÜN HAKKI.</desc>
-    <category lang="tr">Aktüalite</category>
-    <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261110367056.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
   <programme start="20261130220000 +0300" stop="20261201000000 +0300" channel="Tivi 6.tr">
     <title lang="tr">Sözün Hakkı</title>
     <desc lang="tr">TACİRE BAKTAŞ İLE SÖZÜN HAKKI.</desc>
     <category lang="tr">Aktüalite</category>
     <icon src="https://itv224186.tmp.tivibu.com.tr:6430/images/prevueposter/20261110367056.jpg" />
-    <rating system="TR">
-      <value>0+</value>
-    </rating>
-  </programme>
-  <programme start="20261130200000 +0300" stop="20261130210000 +0300" channel="LALEGUL">
-    <title lang="tr">Vaaz-u Nasihat</title>
-    <category lang="tr">Yaşam</category>
-    <icon src="https://itv224226.tmp.tivibu.com.tr:6430/images/prevueposter/20261012322521.jpg" />
     <rating system="TR">
       <value>0+</value>
     </rating>
