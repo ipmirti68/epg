@@ -24,9 +24,6 @@ GUN_SAYISI = 7
 MAKS_DOSYA_MB = 95
 
 SOURCES = [
-    "http://epg.one/epg2.xml.gz",
-    "http://epg.one/epg.xml.gz",
-    "http://epg.one/pp.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_TR3.xml.gz",
     "https://www.open-epg.com/files/turkey1.xml.gz",
