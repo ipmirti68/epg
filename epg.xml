@@ -30799,9 +30799,6 @@
   <programme start="20261202233000 +0300" stop="20261203000000 +0300" channel="MINIKA GO">
     <title lang="tr">Koyun Shaun</title>
   </programme>
-  <programme start="20261130205200 +0300" stop="20261130205400 +0300" channel="BABY TV">
-    <title lang="tr">Şarkılar &amp; Kafiyeler</title>
-  </programme>
   <programme start="20261130205400 +0300" stop="20261130205500 +0300" channel="BABY TV">
     <title lang="tr">Şarkılar &amp; Kafiyeler</title>
   </programme>
@@ -40526,12 +40523,6 @@
     <desc lang="tr">Panorama programında siyaset, ekonomi, dünya ve yaşam gündemindeki önemli gelişmeler analiz ediliyor. Uzman konuklar ve yorumlarla öne çıkan başlıklar farklı yönleriyle ele alınıyor.</desc>
     <category lang="tr">Magazin</category>
     <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261126/19/000519504398e8805bd2.jpg" />
-  </programme>
-  <programme start="20261130205200 +0000" stop="20261130205400 +0000" channel="tv.5">
-    <title lang="tr">Gıda Hurafeleri</title>
-    <desc lang="tr">Beslenme konusunda kulaktan kulağa yayılan bilgiler ne kadar doğru? Gıdalar hakkında toplumda yerleşmiş inanışları, yanlış bilinenleri ve merak edilenleri ele alıyoruz. Bilimsel veriler ışığında gıda hurafelerini inceliyor, doğru beslenme konusunda farkındalık oluşturuyoruz.</desc>
-    <category lang="tr">Magazin</category>
-    <icon src="https://gbzeottvsc29.tvplus.com.tr:33207/CPS/images/universal/film/program/202611/20261123/79/110755489859e87ecbc8.jpg" />
   </programme>
   <programme start="20261130205400 +0000" stop="20261130205600 +0000" channel="tv.5">
     <title lang="tr">Sponsor</title>
