@@ -11,13 +11,11 @@ from datetime import datetime, timedelta, timezone
 from collections import defaultdict
 
 # =====================================================
-# MIRTI68 EPG TOPLAMA - TEK DOSYA
+# MIRTI68 EPG TOPLAMA - TEK DOSYA - NUMARALI tvg-id
 # =====================================================
 
 M3U_URL = "https://raw.githubusercontent.com/ipmirti68/-p/main/mirti68.m3u"
-
 OUTPUT = "epg.xml"
-
 GUN_SAYISI = 7
 
 SOURCES = [
@@ -29,50 +27,94 @@ SOURCES = [
     "https://www.open-epg.com/files/turkey4.xml.gz",
 ]
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 MIRTI68-EPG"
+HEADERS = {"User-Agent": "Mozilla/5.0 MIRTI68-EPG"}
+
+# =====================================================
+# SABIT EPG NUMARA HARITASI
+# normalize() sonrasi isim -> epg.one / kaynak numarasi
+# Buraya ekledigin kanal, M3U'daki tvg-id ne olursa olsun
+# bu numaraya kilitlenir. Diger kanallara dokunulmaz.
+# =====================================================
+EPG_ID_MAP = {
+    "TRT 1": "2598",
+    "ATV": "2600",
+    "KANAL D": "2605",
+    "SHOW TV": "2608",
+    "NOW": "9801",
+    "STAR TV": "2593",
+    "TV8": "2596",
+    "KANAL 7 FHD": "3956",
+    "KANAL 7 HD": "3957",
+    "KANAL 7": "3956",
+    "BEYAZ TV": "2668",
+    "TEVE2": "2607",
+    "TV4": "3819",
+    "360 TV": "3964",
+    "360": "3964",
+    "A2 TV": "3961",
+    "A2": "3961",
+    "TV 8 5": "2614",
+    "TV85": "2614",
+    "DMAX": "2602",
+    "TLC": "3968",
+    "TRT TURK": "2951",
+    "TRT AVAZ": "3858",
+    "TRT 2": "3939",
+    "ATV AVRUPA": "3941",
+    "SHOW MAX": "3943",
+    "EURO D": "3945",
+    "EURO STAR": "3947",
+    "TV8 INT": "3950",
+    "KANAL 7 INT": "3958",
+    # Varyantlar - ayni numaraya gitsin
+    "TRT1": "2598",
+    "ATV HD": "2600",
+    "KANAL D HD": "2605",
+    "SHOW TV HD": "2608",
+    "NOW TV": "9801",
+    "STAR TV HD": "2593",
+    "TV8 HD": "2596",
+    "BEYAZ TV HD": "2668",
+    "TEVE 2": "2607",
+    "TV 4": "3819",
+    "360 TV HD": "3964",
+    "A2 TV HD": "3961",
+    "TV8 5": "2614",
+    "DMAX HD": "2602",
+    "TLC HD": "3968",
 }
 
 def normalize(text):
     text = text.upper().strip()
-    ceviri = {
-        "İ": "I",
-        "İ": "I",
-        "Ş": "S",
-        "Ğ": "G",
-        "Ü": "U",
-        "Ö": "O",
-        "Ç": "C",
-    }
+    ceviri = {"İ": "I", "İ": "I", "Ş": "S", "Ğ": "G", "Ü": "U", "Ö": "O", "Ç": "C"}
     for eski, yeni in ceviri.items():
         text = text.replace(eski, yeni)
     text = unicodedata.normalize("NFKD", text)
-    text = "".join(
-        c for c in text
-        if not unicodedata.combining(c)
-    )
+    text = "".join(c for c in text if not unicodedata.combining(c))
     text = re.sub(r"[^A-Z0-9 ]", " ", text)
-    temizlenecek = {
-        "HD", "FHD", "UHD", "4K",
-        "SD", "HEVC", "H265"
-    }
-    kelimeler = [
-        x for x in text.split()
-        if x not in temizlenecek
-    ]
+    temizlenecek = {"HD", "FHD", "UHD", "4K", "SD", "HEVC", "H265"}
+    kelimeler = [x for x in text.split() if x not in temizlenecek]
     return " ".join(kelimeler)
+
+def normalize_keep_hd(text):
+    # HD/FHD farki olanlar icin: KANAL 7 FHD / KANAL 7 HD ayri kalsin
+    text = text.upper().strip()
+    ceviri = {"İ": "I", "İ": "I", "Ş": "S", "Ğ": "G", "Ü": "U", "Ö": "O", "Ç": "C"}
+    for eski, yeni in ceviri.items():
+        text = text.replace(eski, yeni)
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    text = re.sub(r"[^A-Z0-9 ]", " ", text)
+    return " ".join(text.split())
 
 def m3u_kanallarini_al():
     print("\n[M3U] Liste indiriliyor...")
-    r = requests.get(
-        M3U_URL,
-        headers=HEADERS,
-        timeout=60
-    )
+    r = requests.get(M3U_URL, headers=HEADERS, timeout=60)
     r.raise_for_status()
     satirlar = r.text.splitlines()
     kanallar = {}
     bulunan = 0
+    sabit_eslesen = 0
     for satir in satirlar:
         if not satir.startswith("#EXTINF"):
             continue
@@ -80,44 +122,42 @@ def m3u_kanallarini_al():
         if len(ad) < 2:
             continue
         kanal_adi = ad[1].strip()
-        tvg = re.search(
-            r'tvg-id="([^"]*)"',
-            satir,
-            re.IGNORECASE
-        )
-        if tvg and tvg.group(1).strip():
-            kanal_id = tvg.group(1).strip()
-        else:
-            kanal_id = normalize(kanal_adi)
+        tvg = re.search(r'tvg-id="([^"]*)"', satir, re.IGNORECASE)
+        m3u_id = tvg.group(1).strip() if tvg else ""
+        # 1. ONCELIK: Sabit harita - HD'li haliyle dene, sonra HD'siz haliyle dene
+        anahtar_hd = normalize_keep_hd(kanal_adi)
         anahtar = normalize(kanal_adi)
+        if anahtar_hd in EPG_ID_MAP:
+            kanal_id = EPG_ID_MAP[anahtar_hd]
+            sabit_eslesen += 1
+        elif anahtar in EPG_ID_MAP:
+            kanal_id = EPG_ID_MAP[anahtar]
+            sabit_eslesen += 1
+        # 2. ONCELIK: M3U'daki tvg-id - sayiysa aynen koru
+        elif m3u_id:
+            kanal_id = m3u_id
+        # 3. ONCELIK: Eski davranis - normalize isim
+        else:
+            kanal_id = anahtar
         if not anahtar or not kanal_id:
             continue
         if anahtar not in kanallar:
-            kanallar[anahtar] = {
-                "id": kanal_id,
-                "name": kanal_adi
-            }
+            kanallar[anahtar] = {"id": kanal_id, "name": kanal_adi}
             bulunan += 1
-    print("[M3U] Kanal sayısı:", bulunan)
+    print("[M3U] Kanal sayisi:", bulunan)
+    print("[M3U] Sabit numaraya kilitlenen:", sabit_eslesen)
     if not kanallar:
-        raise Exception("M3U listesinden kanal okunamadı!")
+        raise Exception("M3U listesinden kanal okunamadi!")
     return kanallar
 
 def tarih_al(deger):
     try:
-        return datetime.strptime(
-            deger[:14],
-            "%Y%m%d%H%M%S"
-        )
+        return datetime.strptime(deger[:14], "%Y%m%d%H%M%S")
     except Exception:
         return None
 
 def kaynak_indir(url):
-    r = requests.get(
-        url,
-        headers=HEADERS,
-        timeout=180
-    )
+    r = requests.get(url, headers=HEADERS, timeout=180)
     r.raise_for_status()
     veri = r.content
     if veri[:2] == b"\x1f\x8b":
@@ -133,20 +173,28 @@ def kaynak_isle(url, hedefler, programlar, kanal_sayaci):
     hedef_index = defaultdict(list)
     for isim, bilgi in hedefler.items():
         hedef_index[isim].append(bilgi)
+    # EPG kaynagindaki channel id'si de sayi olabilir - onu da eslestir
+    # Ornegin kaynakta <channel id="2598"> varsa, hedef id 2598 olanla direkt eslesir
+    hedef_id_set = {b["id"] for b in hedefler.values()}
     kaynak_id_esleme = {}
     simdi = datetime.now(timezone.utc).replace(tzinfo=None)
     bitis = simdi + timedelta(days=GUN_SAYISI)
     stream = io.BytesIO(veri)
-    for event, elem in ET.iterparse(
-        stream,
-        events=("end",)
-    ):
+    for event, elem in ET.iterparse(stream, events=("end",)):
         if elem.tag == "channel":
             kaynak_id = elem.attrib.get("id", "")
+            # A) Kaynak id direkt sayi ve hedeflerde var -> en guvenli eslesme
+            if kaynak_id in hedef_id_set:
+                kaynak_id_esleme[kaynak_id] = kaynak_id
+                eslesen += 1
+                kaynak_kanallar[kaynak_id] = True
+                elem.clear()
+                continue
             isimler = []
             for d in elem.findall("display-name"):
                 if d.text:
                     isimler.append(normalize(d.text))
+                    isimler.append(normalize_keep_hd(d.text))
             bulunanlar = set()
             for isim in isimler:
                 if isim in hedef_index:
@@ -163,33 +211,19 @@ def kaynak_isle(url, hedefler, programlar, kanal_sayaci):
             kaynak_id = elem.attrib.get("channel", "")
             hedef_id = kaynak_id_esleme.get(kaynak_id)
             if hedef_id:
-                baslangic = tarih_al(
-                    elem.attrib.get("start", "")
-                )
-                bitis_tarihi = tarih_al(
-                    elem.attrib.get("stop", "")
-                )
-                if (
-                    baslangic
-                    and bitis_tarihi
-                    and baslangic <= bitis
-                    and bitis_tarihi >= simdi
-                ):
+                baslangic = tarih_al(elem.attrib.get("start", ""))
+                bitis_tarihi = tarih_al(elem.attrib.get("stop", ""))
+                if baslangic and bitis_tarihi and baslangic <= bitis and bitis_tarihi >= simdi:
                     yeni = copy.deepcopy(elem)
                     yeni.attrib["channel"] = hedef_id
                     baslik = yeni.findtext("title", default="")
-                    anahtar = (
-                        hedef_id,
-                        yeni.attrib.get("start", ""),
-                        yeni.attrib.get("stop", ""),
-                        normalize(baslik)
-                    )
+                    anahtar = (hedef_id, yeni.attrib.get("start", ""), yeni.attrib.get("stop", ""), normalize(baslik))
                     if anahtar not in programlar:
                         programlar[anahtar] = yeni
                         program_sayisi += 1
             elem.clear()
     kanal_sayaci.update(kaynak_kanallar)
-    print("[OK] Eşleşen kanal:", eslesen)
+    print("[OK] Eslesen kanal:", eslesen)
     print("[OK] Eklenen program:", program_sayisi)
     del veri
 
@@ -198,47 +232,20 @@ def dosyayi_olustur(hedefler, programlar):
     kanal_programlari = defaultdict(list)
     for (kanal_id, baslangic, bitis, baslik), program in programlar.items():
         kanal_programlari[kanal_id].append(program)
-    kok = ET.Element(
-        "tv",
-        {
-            "generator-info-name": "MIRTI68 EPG"
-        }
-    )
+    kok = ET.Element("tv", {"generator-info-name": "MIRTI68 EPG"})
     for kanal_id in kanal_programlari.keys():
-        bilgi = next(
-            (
-                v for v in hedefler.values()
-                if v["id"] == kanal_id
-            ),
-            None
-        )
+        bilgi = next((v for v in hedefler.values() if v["id"] == kanal_id), None)
         if bilgi is None:
             continue
-        kanal = ET.SubElement(
-            kok,
-            "channel",
-            {"id": kanal_id}
-        )
-        ET.SubElement(
-            kanal,
-            "display-name"
-        ).text = bilgi["name"]
+        kanal = ET.SubElement(kok, "channel", {"id": kanal_id})
+        ET.SubElement(kanal, "display-name").text = bilgi["name"]
     for kanal_id, liste in kanal_programlari.items():
-        liste.sort(
-            key=lambda p: p.attrib.get("start", "")
-        )
+        liste.sort(key=lambda p: p.attrib.get("start", ""))
         for program in liste:
             kok.append(program)
     agac = ET.ElementTree(kok)
-    ET.indent(
-        agac,
-        space="  "
-    )
-    agac.write(
-        OUTPUT,
-        encoding="utf-8",
-        xml_declaration=True
-    )
+    ET.indent(agac, space="  ")
+    agac.write(OUTPUT, encoding="utf-8", xml_declaration=True)
     mb = os.path.getsize(OUTPUT) / (1024 * 1024)
     print("\n[DOSYA]", OUTPUT)
     print("[DOSYA] Kanal:", len(kanal_programlari))
@@ -255,12 +262,7 @@ def main():
     hatali = 0
     for url in SOURCES:
         try:
-            kaynak_isle(
-                url,
-                hedefler,
-                programlar,
-                kanal_sayaci
-            )
+            kaynak_isle(url, hedefler, programlar, kanal_sayaci)
             basarili += 1
         except Exception as hata:
             hatali += 1
@@ -269,15 +271,12 @@ def main():
     print("\n====================================")
     print("KAYNAK TARAMASI TAMAMLANDI")
     print("====================================")
-    print("Başarılı kaynak:", basarili)
-    print("Hatalı kaynak:", hatali)
+    print("Basarili kaynak:", basarili)
+    print("Hatali kaynak:", hatali)
     print("M3U kanal:", len(hedefler))
-    print("EPG eşleşen kanal:", len(kanal_sayaci))
+    print("EPG eslesen kanal:", len(kanal_sayaci))
     print("Toplam program:", len(programlar))
-    dosyayi_olustur(
-        hedefler,
-        programlar
-    )
+    dosyayi_olustur(hedefler, programlar)
     print("\n====================================")
     print("MIRTI68 EPG TAMAMLANDI")
     print("====================================")
