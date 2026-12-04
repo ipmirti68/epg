@@ -12,6 +12,7 @@ from collections import defaultdict
 
 # =====================================================
 # MIRTI68 EPG TOPLAMA - TEK DOSYA - NUMARALI tvg-id
+# SADE ISIM - SIMGE / EMOJI YOK
 # =====================================================
 
 M3U_URL = "https://raw.githubusercontent.com/ipmirti68/-p/main/mirti68.m3u"
@@ -82,30 +83,53 @@ EPG_ID_MAP = {
     "TV8 5": "2614",
     "DMAX HD": "2602",
     "TLC HD": "3968",
+    # BEIN SPORTS
+    "BEIN SPORTS 1": "2616",
+    "BEIN SPORTS 2": "2617",
+    "BEIN SPORTS 3": "2618",
+    "BEIN SPORTS 4": "2619",
+    "BEIN SPORTS 5": "2620",
+    "BEIN SPORTS MAX 1": "2621",
+    "BEIN SPORTS MAX 2": "2622",
+    "BEIN SPORTS HABER": "2623",
 }
 
-def normalize(text):
+def sade_isim_yap(text):
+    # M3U ismindeki tum simge / emoji / noktalama temizlenir
+    # Ornek: "🟨◆ 【entity-TRT1¦canonical_name=TRT1】 ⭕▶" -> "【entity-TRT1¦canonical_name=TRT1】"
+    # Ornek: "【entity-BEIN SPORTS¦canonical_name=BEIN SPORTS】 1 🖥" -> "【entity-BEIN SPORTS¦canonical_name=BEIN SPORTS】 1"
+    if not text:
+        return ""
     text = text.upper().strip()
     ceviri = {"İ": "I", "İ": "I", "Ş": "S", "Ğ": "G", "Ü": "U", "Ö": "O", "Ç": "C"}
     for eski, yeni in ceviri.items():
         text = text.replace(eski, yeni)
     text = unicodedata.normalize("NFKD", text)
     text = "".join(c for c in text if not unicodedata.combining(c))
+    # Harf / rakam / bosluk disinda her seyi at
     text = re.sub(r"[^A-Z0-9 ]", " ", text)
+    return " ".join(text.split())
+
+def guzel_isim_yap(text):
+    # EPG dosyasinda gorunecek sade isim
+    # TRT1 -> TRT1, SHOW TV -> SHOW TV, KANAL D -> KANAL D
+    sade = sade_isim_yap(text)
+    # HD / FHD gibi ekleri sonda temizle, isim sade kalsin
+    kelimeler = [x for x in sade.split() if x not in {"HD", "FHD", "UHD", "4K", "SD", "HEVC", "H265"}]
+    sade = " ".join(kelimeler)
+    # TRT1 yazimini koru, TRT 1 olarak ayirma
+    if sade == "TRT 1":
+        return "TRT1"
+    return sade
+
+def normalize(text):
+    text = sade_isim_yap(text)
     temizlenecek = {"HD", "FHD", "UHD", "4K", "SD", "HEVC", "H265"}
     kelimeler = [x for x in text.split() if x not in temizlenecek]
     return " ".join(kelimeler)
 
 def normalize_keep_hd(text):
-    # HD/FHD farki olanlar icin: KANAL 7 FHD / KANAL 7 HD ayri kalsin
-    text = text.upper().strip()
-    ceviri = {"İ": "I", "İ": "I", "Ş": "S", "Ğ": "G", "Ü": "U", "Ö": "O", "Ç": "C"}
-    for eski, yeni in ceviri.items():
-        text = text.replace(eski, yeni)
-    text = unicodedata.normalize("NFKD", text)
-    text = "".join(c for c in text if not unicodedata.combining(c))
-    text = re.sub(r"[^A-Z0-9 ]", " ", text)
-    return " ".join(text.split())
+    return sade_isim_yap(text)
 
 def m3u_kanallarini_al():
     print("\n[M3U] Liste indiriliyor...")
@@ -121,7 +145,8 @@ def m3u_kanallarini_al():
         ad = satir.split(",", 1)
         if len(ad) < 2:
             continue
-        kanal_adi = ad[1].strip()
+        kanal_adi_ham = ad[1].strip()
+        kanal_adi = guzel_isim_yap(kanal_adi_ham)
         tvg = re.search(r'tvg-id="([^"]*)"', satir, re.IGNORECASE)
         m3u_id = tvg.group(1).strip() if tvg else ""
         # 1. ONCELIK: Sabit harita - HD'li haliyle dene, sonra HD'siz haliyle dene
@@ -174,7 +199,6 @@ def kaynak_isle(url, hedefler, programlar, kanal_sayaci):
     for isim, bilgi in hedefler.items():
         hedef_index[isim].append(bilgi)
     # EPG kaynagindaki channel id'si de sayi olabilir - onu da eslestir
-    # Ornegin kaynakta <channel id="2598"> varsa, hedef id 2598 olanla direkt eslesir
     hedef_id_set = {b["id"] for b in hedefler.values()}
     kaynak_id_esleme = {}
     simdi = datetime.now(timezone.utc).replace(tzinfo=None)
