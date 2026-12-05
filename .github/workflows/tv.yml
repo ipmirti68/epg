@@ -8,6 +8,9 @@ on:
       - tv.py
       - .github/workflows/tv.yml
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,10 +33,11 @@ jobs:
           head -n 5 Stream-M3U.m3u
           wc -l Stream-M3U.m3u
 
-      - name: Dosyayi yukle
-        uses: actions/upload-artifact@v4
-        with:
-          name: Stream-M3U
-          path: Stream-M3U.m3u
-          if-no-files-found: error
-          
+      - name: GitHub deposuna kaydet
+        run: |
+          git config user.name "MIRTI68 Bot"
+          git config user.email "actions@github.com"
+          git add Stream-M3U.m3u
+          git commit -m "Stream M3U guncellendi" || echo "Degisiklik yok"
+          git push
+
