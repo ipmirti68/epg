@@ -1,0 +1,37 @@
+name: BEIN Kontrol
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bein-kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Repoyu al
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerekli paketleri kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: BEIN kontrolunu calistir
+        run: |
+          python bein_kontrol.py 2>&1 | tee bein_kontrol.log
+
+      - name: Logu artifact olarak sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bein-kontrol-log
+          path: bein_kontrol.log
+          if-no-files-found: warn
