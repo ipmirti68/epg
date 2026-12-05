@@ -4,8 +4,8 @@ from pathlib import Path
 
 BASE = "http://me.mdmfista.com:80/play/live.php"
 
-MAC = "MAC_BILGIN"
-TOKEN = "TOKEN_BILGIN"
+MAC = "00:1A:79:F5:CE:D7"
+TOKEN = "wIZQXtaEUX"
 
 GIRIS = Path("channels.txt")
 CIKIS = Path("Stream-M3U.m3u")
