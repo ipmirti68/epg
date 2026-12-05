@@ -1,11 +1,12 @@
 
+import os
 from pathlib import Path
 from urllib.parse import urlencode
 
 BASE = "http://me.mdmfista.com:80/play/live.php"
 
-MAC = "00:1A:79:F5:CE:D7"
-TOKEN = "wIZQXtaEUX"
+MAC = os.environ["1A:79:F5:CE:D7"]
+TOKEN = os.environ["wIZQXtaEUX"]
 
 BASLANGIC = 195000
 BITIS = 200000
@@ -26,14 +27,12 @@ with CIKIS.open("w", encoding="utf-8", newline="\n") as f:
         }
 
         f.write(f'#EXTINF:-1,Stream {kod}\n')
-        f.write(f"{BASE}?{urlencode(params)}\n")
+        f.write(BASE + "?" + urlencode(params) + "\n")
         sayac += 1
 
-print("M3U DOSYASI OLUSTURULDU")
-print("Dosya:", CIKIS.resolve())
-print("Kanal sayısı:", sayac)
-print("Dosya boyutu:", CIKIS.stat().st_size, "byte")
-
 assert sayac == 5001
-assert CIKIS.exists()
-assert CIKIS.stat().st_size > 0
+assert CIKIS.exists() and CIKIS.stat().st_size > 0
+
+print("M3U oluşturuldu:", CIKIS)
+print("Toplam kayıt:", sayac)
+print("Dosya boyutu:", CIKIS.stat().st_size)
