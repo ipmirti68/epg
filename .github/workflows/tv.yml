@@ -5,7 +5,6 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - channels.txt
       - tv.py
       - .github/workflows/tv.yml
 
@@ -24,6 +23,12 @@ jobs:
 
       - name: M3U Olustur
         run: python tv.py
+
+      - name: Dosya kontrol
+        run: |
+          ls -lh Stream-M3U.m3u
+          head -n 5 Stream-M3U.m3u
+          wc -l Stream-M3U.m3u
 
       - name: Dosyayi yukle
         uses: actions/upload-artifact@v4
