@@ -11,11 +11,11 @@ from datetime import datetime, timedelta, timezone
 from collections import defaultdict
 
 # =====================================================
-# MIRTI68 EPG TOPLAMA - v3 FINAL
-# Oncelik: Digiturk + DSmart + TVPlus + Kablo + beIN
-# Sonra: epgshare + open-epg eksik tamamlama
-# Kural: normalize(M3U tvg-id) == normalize(Kaynak channel id)
-# Isim hic kullanilmaz. Harita yok. BEIN ozel yok.
+# MIRTI68 EPG TOPLAMA - v4 FINAL - TV ID GORE
+# Kural: Her şey tvg-id'ye göre yapılır.
+# Isim M3U isminden ALINMAZ, tvg-id'den üretilir.
+# display-name = tvg-id -> Standart Ad
+# Eşleşme: normalize(M3U tvg-id) == normalize(Kaynak channel id)
 # =====================================================
 
 M3U_URL = "https://raw.githubusercontent.com/ipmirti68/-p/main/mirti68.m3u"
@@ -23,14 +23,13 @@ OUTPUT = "epg.xml"
 GUN_SAYISI = 7
 
 # SIRALAMA = ONCELIK SIRASI
-# 1. sıradaki kazanır, sonrakiler sadece eksik ekler
 SOURCES = [
-    # --- YERLI - grab ile çekilenler, Actions'ta üretiliyor ---
-    "digiturk.xml",      # Digiturk - 112 kanal
-    "dsmart.xml",        # D-Smart - 100 kanal
-    "tvplus.xml",        # TV+ - 150 kanal - Tivibu yerine
-    "kablo.xml",         # Turksat Kablo - 177 kanal
-    "bein.xml",          # beIN - 71 + 78 kanal
+    # --- YERLI - grab ile çekilenler ---
+    "digiturk.xml",
+    "dsmart.xml",
+    "tvplus.xml",
+    "kablo.xml",
+    "bein.xml",
     # --- DIS - eksik tamamlama ---
     "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
     "https://www.open-epg.com/files/turkey1.xml.gz",
@@ -41,8 +40,14 @@ SOURCES = [
 
 HEADERS = {"User-Agent": "Mozilla/5.0 MIRTI68-EPG"}
 
+# =====================================================
+# 1. ID NORMALIZE - EVRENSEL
+# =====================================================
 def id_normalize(text):
     if not text:
+        return ""
+    # KABLO.INFO gibi sahte id'leri atla
+    if "kablo" in text.lower():
         return ""
     text = text.strip().lower()
     ceviri = {"ı": "i", "i̇": "i", "ş": "s", "ğ": "g", "ü": "u", "ö": "o", "ç": "c"}
@@ -58,13 +63,121 @@ def id_normalize(text):
             break
     return text
 
-def isim_temizle(text):
-    if not text:
+# =====================================================
+# 2. TV ID'DEN STANDART AD
+# tvg-id -> display-name
+# TRT1.tr -> 【entity-TRT 1¦canonical_name=TRT 1】
+# SHOWTV.tr -> 【entity-SHOW TV¦canonical_name=SHOW TV】
+# BEINSPORTS1.tr -> BEIN SPORTS 1
+# =====================================================
+def tvg_idden_standart_ad(tvg_id):
+    if not tvg_id:
         return ""
-    text = text.strip()
-    text = re.sub(r"\s+", " ", text)
-    return text
+    s = tvg_id.strip()
+    s = re.sub(r"\.(tr|com|net|org)$", "", s, flags=re.IGNORECASE)
+    s = s.upper().strip()
+    s = s.replace("_", " ").replace("-", " ")
+    s_nospace = s.replace(" ", "")
 
+    ozel = {
+        "SHOWTV": "【entity-SHOW TV¦canonical_name=SHOW TV】",
+        "KANALD": "【entity-KANAL D¦canonical_name=KANAL D】",
+        "STARTV": "【entity-STAR TV¦canonical_name=STAR TV】",
+        "NOWTV": "NOW TV",
+        "TRT1": "【entity-TRT 1¦canonical_name=TRT 1】",
+        "TRT2": "【entity-TRT 2¦canonical_name=TRT 2】",
+        "TRTHABER": "TRT HABER",
+        "TRTSPOR": "TRT SPOR",
+        "TRTSPOR2": "TRT SPOR 2",
+        "TRTCOCUK": "TRT COCUK",
+        "TRTBELGESEL": "TRT BELGESEL",
+        "TRTMUZIK": "TRT MUZIK",
+        "TRTAVAZ": "TRT AVAZ",
+        "TRTKURDI": "TRT KURDI",
+        "TRT1HD": "【entity-TRT 1¦canonical_name=TRT 1】",
+        "TV8": "TV8",
+        "TV85": "TV8.5",
+        "A2TV": "A2",
+        "TEVE2": "TEVE2",
+        "TV360": "360 TV",
+        "AHABER": "A HABER",
+        "ASPOR": "A SPOR",
+        "APARA": "A PARA",
+        "NTV": "NTV",
+        " CNNTURK": " CNN TURK",
+        "HABERTURK": "HABER TURK",
+        "HABERGLOBAL": "HABER GLOBAL",
+        "TGRTHABER": "TGRT HABER",
+        "TGRTEU": "TGRT EU",
+        "ULUSAL": "ULUSAL KANAL",
+        "BEYAZTV": "BEYAZ TV",
+        "KONTV": "KON TV",
+        "FLASHTV": "FLASH TV",
+        "SINEMATV": "SINEMA TV",
+        "SINEMAAKSIYON": "SINEMA AKSIYON",
+        "BEINSPORTSHABER": "BEIN SPORTS HABER",
+        "BEINSPORTSMAX1": "BEIN SPORTS MAX 1",
+        "BEINSPORTSMAX2": "BEIN SPORTS MAX 2",
+        "TIVIBUSPOR": "TIVIBU SPOR",
+        "TIVIBUSPOR2": "TIVIBU SPOR 2",
+        "TIVIBUSPOR3": "TIVIBU SPOR 3",
+        "TIVIBUSPOR4": "TIVIBU SPOR 4",
+        "SPORSMART": "SPOR SMART",
+        "SPORSMART2": "SPOR SMART 2",
+        "DIZISMARTMAX": "DIZI SMART MAX",
+        "MOVIESMART": "MOVIE SMART",
+        "EUROSPORT1": "EUROSPORT 1",
+        "EUROSPORT2": "EUROSPORT 2",
+        "NATIONALGEOGRAPHIC": "【entity-NATIONAL GEOGRAPHIC¦canonical_name=NATIONAL GEOGRAPHIC】",
+        "NATGEO": "【entity-NAT GEO¦canonical_name=NAT GEO】",
+        "CARTOONNETWORK": "【entity-CARTOON NETWORK¦canonical_name=CARTOON NETWORK】",
+        "DISNEYCHANNEL": "【entity-DISNEY CHANNEL¦canonical_name=DISNEY CHANNEL】",
+        "DISNEYJR": "【entity-DISNEY JR¦canonical_name=DISNEY JR】",
+        " 【entity-DISCOVERY¦canonical_name=DISCOVERY】": " 【entity-DISCOVERY¦canonical_name=DISCOVERY】",
+        " 【entity-DMAX¦canonical_name=DMAX】": " 【entity-DMAX¦canonical_name=DMAX】",
+        "【entity-TLC¦canonical_name=TLC】": "【entity-TLC¦canonical_name=TLC】",
+        "【entity-FX¦canonical_name=FX】": " 【entity-FX¦canonical_name=FX】",
+        " 【entity-FX¦canonical_name=FX】": " 【entity-FX¦canonical_name=FX】",
+        "KANAL7": "KANAL 7",
+        "KANAL7EU": "KANAL 7 EU",
+        "SHOWMAX": "SHOW MAX",
+        "SHOWTURK": "SHOW TURK",
+        "EUROD": "EURO D",
+        "EUROSTAR": "EURO STAR",
+        "BEYAZTV": "BEYAZ TV",
+        "360TV": "360 TV",
+        "24TV": "24 TV",
+        "360TV": "360 TV",
+    }
+    if s_nospace in ozel:
+        return ozel[s_nospace]
+
+    m = re.match(r"^(BEINSPORTS)(\d+)$", s_nospace)
+    if m:
+        return f"BEIN SPORTS {m.group(2)}"
+    m = re.match(r"^(BEINSPORTSMAX)(\d+)$", s_nospace)
+    if m:
+        return f"BEIN SPORTS MAX {m.group(2)}"
+    m = re.match(r"^(SPORSMART)(\d+)$", s_nospace)
+    if m:
+        return f"SPOR SMART {m.group(2)}"
+    m = re.match(r"^(TIVIBUSPOR)(\d+)$", s_nospace)
+    if m:
+        return f"TIVIBU SPOR {m.group(2)}"
+    m = re.match(r"^(TRTSPOR)(\d+)$", s_nospace)
+    if m:
+        return f"TRT SPOR {m.group(2)}"
+
+    # Genel kural: TRT1 -> 【entity-TRT 1¦canonical_name=TRT 1】, KANAL7 -> KANAL 7
+    # Ama TV8 gibi tek kelimelere dokunma
+    if s_nospace not in ["TV8", "【entity-TLC¦canonical_name=TLC】", "【entity-FX¦canonical_name=FX】"]:
+        s = re.sub(r"([A-Z]+)(\d+)$", r"\1 \2", s_nospace)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+# =====================================================
+# 3. M3U OKU - SADECE tvg-id
+# =====================================================
 def m3u_kanallarini_al():
     print("\n[M3U] Liste indiriliyor...")
     r = requests.get(M3U_URL, headers=HEADERS, timeout=60)
@@ -74,28 +187,29 @@ def m3u_kanallarini_al():
     for satir in satirlar:
         if not satir.startswith("#EXTINF"):
             continue
-        ad = satir.split(",", 1)
-        if len(ad) < 2:
-            continue
-        kanal_adi_ham = ad[1].strip()
         tvg = re.search(r'tvg-id="([^"]*)"', satir, re.IGNORECASE)
         m3u_id = tvg.group(1).strip() if tvg else ""
-        ham_id = m3u_id if m3u_id else kanal_adi_ham
-        anahtar = id_normalize(ham_id)
+        if not m3u_id:
+            continue
+        anahtar = id_normalize(m3u_id)
         if not anahtar:
             continue
         if anahtar not in kanallar:
-            kanallar[anahtar] = {"id": ham_id, "name": isim_temizle(kanal_adi_ham)}
+            # ISIM M3U ISIMDEN DEĞİL, TV ID'DEN ÜRETİLİYOR
+            standart_ad = tvg_idden_standart_ad(m3u_id)
+            kanallar[anahtar] = {"id": m3u_id, "name": standart_ad}
     print("[M3U] Farkli tvg-id sayisi:", len(kanallar))
     for i, (k, v) in enumerate(kanallar.items()):
-        if i < 10:
-            print(f"  [M3U] '{v['id']}' -> '{k}'")
+        if i < 15:
+            print(f"  [M3U] '{v['id']}' -> '{k}' -> AD: '{v['name']}'")
     if not kanallar:
         raise Exception("M3U listesinden kanal okunamadi!")
     return kanallar
 
+# =====================================================
+# 4. TARIH - +0300 DAHIL
+# =====================================================
 def tarih_al(deger):
-    # DUZELTME: +0300 dahil okunuyor
     if not deger:
         return None
     try:
@@ -112,14 +226,15 @@ def tarih_al(deger):
         except Exception:
             return None
 
+# =====================================================
+# 5. KAYNAK INDIR - Yerel dosya + URL
+# =====================================================
 def kaynak_indir(kaynak):
-    # Yerel dosya mi URL mi?
     if kaynak.startswith("http"):
         r = requests.get(kaynak, headers=HEADERS, timeout=180)
         r.raise_for_status()
         veri = r.content
     else:
-        # Yerel dosya - grab ile üretilmiş
         if not os.path.exists(kaynak):
             raise FileNotFoundError(f"Yerel dosya yok (grab yapılmamış?): {kaynak}")
         with open(kaynak, "rb") as f:
@@ -128,6 +243,9 @@ def kaynak_indir(kaynak):
         veri = gzip.decompress(veri)
     return veri
 
+# =====================================================
+# 6. KAYNAK ISLE - 2 TUR
+# =====================================================
 def kaynak_isle(kaynak, hedefler, programlar, kanal_sayaci):
     print("\n[INDIR]", kaynak)
     veri = kaynak_indir(kaynak)
@@ -137,7 +255,7 @@ def kaynak_isle(kaynak, hedefler, programlar, kanal_sayaci):
     simdi = datetime.now(timezone.utc).replace(tzinfo=None)
     bitis = simdi + timedelta(days=GUN_SAYISI)
 
-    # ===== 1. TUR: SADECE CHANNEL =====
+    # 1. TUR: SADECE CHANNEL
     stream = io.BytesIO(veri)
     for event, elem in ET.iterparse(stream, events=("end",)):
         if elem.tag == "channel":
@@ -150,7 +268,6 @@ def kaynak_isle(kaynak, hedefler, programlar, kanal_sayaci):
                         norm_isim = id_normalize(d.text)
                         if norm_isim in hedefler:
                             hedef = hedefler[norm_isim]
-                            print(f"  [ESLESTI-DISPLAY] kaynak_id='{kaynak_id}' display='{d.text}' -> M3U id='{hedef['id']}'")
                             break
             if hedef:
                 kaynak_id_esleme[kaynak_id] = hedef["id"]
@@ -160,7 +277,7 @@ def kaynak_isle(kaynak, hedefler, programlar, kanal_sayaci):
             elem.clear()
     print(f"[1.TUR] Eslesen kanal: {eslesen}")
 
-    # ===== 2. TUR: SADECE PROGRAMME =====
+    # 2. TUR: SADECE PROGRAMME
     stream2 = io.BytesIO(veri)
     for event, elem in ET.iterparse(stream2, events=("end",)):
         if elem.tag == "programme":
@@ -186,6 +303,9 @@ def kaynak_isle(kaynak, hedefler, programlar, kanal_sayaci):
     print("[OK] Eklenen program:", program_sayisi)
     del veri
 
+# =====================================================
+# 7. DOSYA YAZ
+# =====================================================
 def dosyayi_olustur(hedefler, programlar):
     print("\n[HAZIRLIK] Tek dosya yaziliyor...")
     kanal_programlari = defaultdict(list)
@@ -198,6 +318,7 @@ def dosyayi_olustur(hedefler, programlar):
         if bilgi is None:
             continue
         kanal = ET.SubElement(kok, "channel", {"id": kanal_id})
+        # display-name = TV ID'den üretilmiş standart ad
         ET.SubElement(kanal, "display-name").text = bilgi["name"]
     for kanal_id, liste in kanal_programlari.items():
         liste.sort(key=lambda p: p.attrib.get("start", ""))
@@ -211,9 +332,12 @@ def dosyayi_olustur(hedefler, programlar):
     print("[DOSYA] Kanal:", len(kanal_programlari))
     print("[DOSYA] Boyut: %.2f MB" % mb)
 
+# =====================================================
+# 8. MAIN
+# =====================================================
 def main():
     print("====================================")
-    print("MIRTI68 EPG TOPLAMA BASLADI")
+    print("MIRTI68 EPG TOPLAMA BASLADI - TV ID GORE")
     print("====================================")
     hedefler = m3u_kanallarini_al()
     programlar = {}
