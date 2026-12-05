@@ -1,3 +1,4 @@
+
 name: STREAM M3U OLUSTUR
 
 on:
@@ -5,16 +6,19 @@ on:
   push:
     paths:
       - channels.txt
-      - stream.py
+      - tv.py
+      - .github/workflows/tv.yml
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Depoyu indir
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Python kur
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
@@ -25,4 +29,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Stream-M3U
-          path: Stream.m3u
+          path: Stream-M3U.m3u
+          if-no-files-found: error
+          
