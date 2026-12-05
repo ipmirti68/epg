@@ -1,0 +1,28 @@
+name: STREAM M3U OLUSTUR
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - channels.txt
+      - stream.py
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: M3U Olustur
+        run: python tv.py
+
+      - name: Dosyayi yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Stream-M3U
+          path: Stream.m3u
