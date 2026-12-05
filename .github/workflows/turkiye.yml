@@ -1,28 +1,39 @@
-name: Turkiye EPG
-on:
-  push:
-  schedule:
-    - cron: '0 */3 * * *'
-  workflow_dispatch:
+name: MIRTI68 EPG
 
-permissions:
-  contents: write
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
 
 jobs:
-  build:
+  epg:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          node-version: "20"
+      - name: Grab - Digiturk + DSmart + TVPlus + Kablo + beIN
+        run: |
+          git clone --depth 1 https://github.com/iptv-org/epg.git epg-tool
+          cd epg-tool
+          npm install
+          npm run grab --- --site=digiturk.com.tr --output=../digiturk.xml || echo "digiturk hata"
+          npm run grab --- --site=dsmart.com.tr --output=../dsmart.xml || echo "dsmart hata"
+          npm run grab --- --site=tvplus.com.tr --output=../tvplus.xml || echo "tvplus hata"
+          npm run grab --- --site=turksatkablo.com.tr --output=../kablo.xml || echo "kablo hata"
+          npm run grab --- --site=bein.com --output=../bein.xml || echo "bein hata"
+          cd ..
+          ls -lh *.xml || true
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install requests
-      - run: python scripts/merge_epg.py
-      - run: |
-          git config user.name "bot"
-          git config user.email "bot@bot.com"
-          git add epg.xml
-          git commit -m "epg update" || exit 0
+          python-version: "3.11"
+      - name: Birlestir
+        run: |
+          pip install requests
+          python3 epg_yenile.py
+          git config user.name "MIRTI68 Bot"
+          git config user.email "mirti68@bot.local"
+          git add epg.xml digiturk.xml dsmart.xml tvplus.xml kablo.xml bein.xml || true
+          git commit -m "EPG yenilendi" || echo "degisiklik yok"
           git push
