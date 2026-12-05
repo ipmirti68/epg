@@ -13,6 +13,7 @@ from collections import defaultdict
 # =====================================================
 # MIRTI68 EPG TOPLAMA - TEK DOSYA - NUMARALI tvg-id
 # SADE ISIM - SIMGE / EMOJI YOK
+# BEIN SPORTS DUZELTMELI
 # =====================================================
 
 M3U_URL = "https://raw.githubusercontent.com/ipmirti68/-p/main/mirti68.m3u"
@@ -33,8 +34,6 @@ HEADERS = {"User-Agent": "Mozilla/5.0 MIRTI68-EPG"}
 # =====================================================
 # SABIT EPG NUMARA HARITASI
 # normalize() sonrasi isim -> epg.one / kaynak numarasi
-# Buraya ekledigin kanal, M3U'daki tvg-id ne olursa olsun
-# bu numaraya kilitlenir. Diger kanallara dokunulmaz.
 # =====================================================
 EPG_ID_MAP = {
     "TRT 1": "2598",
@@ -83,7 +82,7 @@ EPG_ID_MAP = {
     "TV8 5": "2614",
     "DMAX HD": "2602",
     "TLC HD": "3968",
-    # BEIN SPORTS
+    # BEIN SPORTS - TUM VARYANTLAR
     "BEIN SPORTS 1": "2616",
     "BEIN SPORTS 2": "2617",
     "BEIN SPORTS 3": "2618",
@@ -92,12 +91,36 @@ EPG_ID_MAP = {
     "BEIN SPORTS MAX 1": "2621",
     "BEIN SPORTS MAX 2": "2622",
     "BEIN SPORTS HABER": "2623",
+    "BEIN SPORT 1": "2616",
+    "BEIN SPORT 2": "2617",
+    "BEIN SPORT 3": "2618",
+    "BEIN SPORT 4": "2619",
+    "BEIN SPORT 5": "2620",
+    "BEIN SPORT MAX 1": "2621",
+    "BEIN SPORT MAX 2": "2622",
+    "BEIN 1": "2616",
+    "BEIN 2": "2617",
+    "BEIN 3": "2618",
+    "BEIN 4": "2619",
+    "BEIN 5": "2620",
+    "BEIN MAX 1": "2621",
+    "BEIN MAX 2": "2622",
+    "BEIN HABER": "2623",
+    "BEIN SPORTS HD 1": "2616",
+    "BEIN SPORTS HD 2": "2617",
+    "BEIN SPORTS HD 3": "2618",
+    "BEIN SPORTS HD 4": "2619",
+    "BEIN SPORTS HD 5": "2620",
+    "BEIN SPORTS 1 HD": "2616",
+    "BEIN SPORTS 2 HD": "2617",
+    "BEIN SPORTS 3 HD": "2618",
+    "BEIN SPORTS 4 HD": "2619",
+    "BEIN SPORTS 5 HD": "2620",
+    "BEIN SPORTS MAX 1 HD": "2621",
+    "BEIN SPORTS MAX 2 HD": "2622",
 }
 
 def sade_isim_yap(text):
-    # M3U ismindeki tum simge / emoji / noktalama temizlenir
-    # Ornek: "🟨◆ 【entity-TRT1¦canonical_name=TRT1】 ⭕▶" -> "【entity-TRT1¦canonical_name=TRT1】"
-    # Ornek: "【entity-BEIN SPORTS¦canonical_name=BEIN SPORTS】 1 🖥" -> "【entity-BEIN SPORTS¦canonical_name=BEIN SPORTS】 1"
     if not text:
         return ""
     text = text.upper().strip()
@@ -106,18 +129,13 @@ def sade_isim_yap(text):
         text = text.replace(eski, yeni)
     text = unicodedata.normalize("NFKD", text)
     text = "".join(c for c in text if not unicodedata.combining(c))
-    # Harf / rakam / bosluk disinda her seyi at
     text = re.sub(r"[^A-Z0-9 ]", " ", text)
     return " ".join(text.split())
 
 def guzel_isim_yap(text):
-    # EPG dosyasinda gorunecek sade isim
-    # TRT1 -> TRT1, SHOW TV -> SHOW TV, KANAL D -> KANAL D
     sade = sade_isim_yap(text)
-    # HD / FHD gibi ekleri sonda temizle, isim sade kalsin
     kelimeler = [x for x in sade.split() if x not in {"HD", "FHD", "UHD", "4K", "SD", "HEVC", "H265"}]
     sade = " ".join(kelimeler)
-    # TRT1 yazimini koru, TRT 1 olarak ayirma
     if sade == "TRT 1":
         return "TRT1"
     return sade
@@ -130,6 +148,25 @@ def normalize(text):
 
 def normalize_keep_hd(text):
     return sade_isim_yap(text)
+
+def bein_numara_bul(normalize_edilmis_isim):
+    # "BEIN SPORTS HD 1" / "BEIN 1" / "BEIN SPORT MAX 2" gibi her hali yakala
+    # normalize_edilmis_isim zaten HD'siz gelir, ama ham hali de buraya gelebilir
+    t = normalize(normalize_edilmis_isim)
+    if "BEIN" not in t:
+        return None
+    # MAX once kontrol et, yoksa "MAX 1" -> "1" diye yanlis eslesir
+    if "MAX" in t:
+        m = re.search(r"MAX\s*(\d+)", t)
+        if m:
+            return {"1": "2621", "2": "2622"}.get(m.group(1))
+        return None
+    if "HABER" in t:
+        return "2623"
+    m = re.search(r"BEIN(?:\s+SPORTS?)?\s*(\d+)", t)
+    if m:
+        return {"1": "2616", "2": "2617", "3": "2618", "4": "2619", "5": "2620"}.get(m.group(1))
+    return None
 
 def m3u_kanallarini_al():
     print("\n[M3U] Liste indiriliyor...")
@@ -150,13 +187,22 @@ def m3u_kanallarini_al():
         tvg = re.search(r'tvg-id="([^"]*)"', satir, re.IGNORECASE)
         m3u_id = tvg.group(1).strip() if tvg else ""
         # 1. ONCELIK: Sabit harita - HD'li haliyle dene, sonra HD'siz haliyle dene
+        # NOT: kanal_adi zaten HD'siz, o yuzden ham ismi de dene
+        anahtar_ham_hd = normalize_keep_hd(kanal_adi_ham)
         anahtar_hd = normalize_keep_hd(kanal_adi)
         anahtar = normalize(kanal_adi)
-        if anahtar_hd in EPG_ID_MAP:
+        if anahtar_ham_hd in EPG_ID_MAP:
+            kanal_id = EPG_ID_MAP[anahtar_ham_hd]
+            sabit_eslesen += 1
+        elif anahtar_hd in EPG_ID_MAP:
             kanal_id = EPG_ID_MAP[anahtar_hd]
             sabit_eslesen += 1
         elif anahtar in EPG_ID_MAP:
             kanal_id = EPG_ID_MAP[anahtar]
+            sabit_eslesen += 1
+        # 1B. BEIN FUZZY - haritada yoksa bile BEIN + numara yakala
+        elif bein_numara_bul(anahtar_ham_hd):
+            kanal_id = bein_numara_bul(anahtar_ham_hd)
             sabit_eslesen += 1
         # 2. ONCELIK: M3U'daki tvg-id - sayiysa aynen koru
         elif m3u_id:
@@ -169,6 +215,9 @@ def m3u_kanallarini_al():
         if anahtar not in kanallar:
             kanallar[anahtar] = {"id": kanal_id, "name": kanal_adi}
             bulunan += 1
+            # DEBUG: M3U'daki BEIN isimlerini logda goster
+            if "BEIN" in anahtar:
+                print(f"[M3U-BEIN] ham='{kanal_adi_ham}' -> anahtar='{anahtar}' -> id={kanal_id} m3u_id={m3u_id}")
     print("[M3U] Kanal sayisi:", bulunan)
     print("[M3U] Sabit numaraya kilitlenen:", sabit_eslesen)
     if not kanallar:
@@ -198,7 +247,6 @@ def kaynak_isle(url, hedefler, programlar, kanal_sayaci):
     hedef_index = defaultdict(list)
     for isim, bilgi in hedefler.items():
         hedef_index[isim].append(bilgi)
-    # EPG kaynagindaki channel id'si de sayi olabilir - onu da eslestir
     hedef_id_set = {b["id"] for b in hedefler.values()}
     kaynak_id_esleme = {}
     simdi = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -207,7 +255,6 @@ def kaynak_isle(url, hedefler, programlar, kanal_sayaci):
     for event, elem in ET.iterparse(stream, events=("end",)):
         if elem.tag == "channel":
             kaynak_id = elem.attrib.get("id", "")
-            # A) Kaynak id direkt sayi ve hedeflerde var -> en guvenli eslesme
             if kaynak_id in hedef_id_set:
                 kaynak_id_esleme[kaynak_id] = kaynak_id
                 eslesen += 1
@@ -224,12 +271,22 @@ def kaynak_isle(url, hedefler, programlar, kanal_sayaci):
                 if isim in hedef_index:
                     for bilgi in hedef_index[isim]:
                         bulunanlar.add(bilgi["id"])
+            # BEIN FUZZY: kaynak ismi BEIN iceriyorsa numaradan eslestir
+            if not bulunanlar:
+                for isim in isimler:
+                    bein_id = bein_numara_bul(isim)
+                    if bein_id and bein_id in hedef_id_set:
+                        bulunanlar.add(bein_id)
+                        break
             if len(bulunanlar) == 1:
                 hedef_id = next(iter(bulunanlar))
                 kaynak_id_esleme[kaynak_id] = hedef_id
                 eslesen += 1
                 if hedef_id not in kaynak_kanallar:
                     kaynak_kanallar[hedef_id] = True
+                # DEBUG: Kaynakta BEIN nasil geldi goster
+                if hedef_id in {"2616", "2617", "2618", "2619", "2620", "2621", "2622", "2623"}:
+                    print(f"[KAYNAK-BEIN] kaynak_id='{kaynak_id}' isimler={isimler} -> hedef={hedef_id}")
             elem.clear()
         elif elem.tag == "programme":
             kaynak_id = elem.attrib.get("channel", "")
